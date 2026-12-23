@@ -163,8 +163,8 @@ const PlacementHighlights: React.FC = () => {
         </motion.div>
 
         {/* Filter Tabs */}
-        <div className="flex items-center justify-center mb-10 overflow-x-auto pb-2">
-          <div className="inline-flex p-1.5 bg-gray-200/70 rounded-xl space-x-1">
+        <div className="flex items-center mb-10 overflow-x-auto pb-2">
+          <div className="inline-flex mx-auto p-1.5 bg-gray-200/70 rounded-xl space-x-1">
             {categories.map((cat) => (
               <button
                 key={cat}
@@ -182,11 +182,10 @@ const PlacementHighlights: React.FC = () => {
         </div>
 
         {/* Placement Cards Grid */}
-        <motion.div
-          layout
+        <div
           className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"
         >
-          <AnimatePresence>
+          <AnimatePresence mode="popLayout" initial={false}>
             {filteredPlacements.map((student) => (
               <motion.div
                 layout
@@ -194,8 +193,9 @@ const PlacementHighlights: React.FC = () => {
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
+                whileHover={{ y: -4 }}
                 transition={{ duration: 0.3 }}
-                className="bg-white rounded-xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col group"
+                className="bg-white rounded-xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-shadow duration-300 flex flex-col group"
               >
                 {/* Photo & Company Banner */}
                 <div className="relative h-56 bg-gray-100 overflow-hidden">
@@ -215,7 +215,7 @@ const PlacementHighlights: React.FC = () => {
 
                   {/* Batch Pill */}
                   <div className="absolute top-3 right-3">
-                    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-black/65 text-white backdrop-blur-sm">
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-black/65 text-white">
                       {student.batch}
                     </span>
                   </div>
@@ -234,7 +234,7 @@ const PlacementHighlights: React.FC = () => {
                     <h3 className="font-bold text-gray-900 text-lg group-hover:text-amber-600 transition-colors">
                       {student.name}
                     </h3>
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" title="Verified Placement" />
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" aria-label="Verified Placement" />
                   </div>
 
                   <p className="text-amber-700 font-semibold text-xs mb-2">
@@ -257,7 +257,7 @@ const PlacementHighlights: React.FC = () => {
               </motion.div>
             ))}
           </AnimatePresence>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

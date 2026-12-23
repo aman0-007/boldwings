@@ -1,4 +1,3 @@
-import React from 'react';
 import CountUp from 'react-countup';
 import { motion } from 'framer-motion';
 
@@ -24,7 +23,7 @@ const Stats = () => {
               className="text-center"
             >
               <div className="text-4xl md:text-5xl font-bold text-amber-500 mb-2">
-                <CountUp end={stat.value} suffix="%" duration={2} />
+                <CountUp end={stat.value} suffix="%" duration={2} enableScrollSpy scrollSpyOnce />
               </div>
               <div className="text-gray-700 font-medium text-sm md:text-base">{stat.title}</div>
             </motion.div>

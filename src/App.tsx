@@ -1,44 +1,67 @@
-import React, { useEffect } from 'react';
-import { HashRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { Suspense, lazy, useEffect } from 'react';
+import { HashRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Home from './pages/Home';
-import Team from './pages/Team';
-import Courses from './pages/Courses';
-import Life from './pages/Life';
-import Gallery from './pages/Gallery';
-import Contact from './pages/Contact';
 
-// Scroll to top component
+// Everything except the landing page is split out of the initial bundle
+const pageLoaders = {
+  team: () => import('./pages/Team'),
+  courses: () => import('./pages/Courses'),
+  life: () => import('./pages/Life'),
+  gallery: () => import('./pages/Gallery'),
+  contact: () => import('./pages/Contact'),
+};
+
+const Team = lazy(pageLoaders.team);
+const Courses = lazy(pageLoaders.courses);
+const Life = lazy(pageLoaders.life);
+const Gallery = lazy(pageLoaders.gallery);
+const Contact = lazy(pageLoaders.contact);
+
 const ScrollToTop = () => {
-  const location = useLocation();
-  
+  const { pathname } = useLocation();
+
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [location]);
+  }, [pathname]);
 
   return null;
 };
 
 function App() {
+  // Fetch the other pages once the landing page has settled, so navigation is instant
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      Object.values(pageLoaders).forEach((load) => load().catch(() => undefined));
+    }, 2000);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
-    <Router>
-      <ScrollToTop />
-      <div className="min-h-screen flex flex-col">
-        <Header />
-        <main className="flex-grow">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/team" element={<Team />} />
-            <Route path="/courses" element={<Courses />} />
-            <Route path="/life" element={<Life />} />
-            <Route path="/gallery" element={<Gallery />} />
-            <Route path="/contact" element={<Contact />} />
-          </Routes>
-        </main>
-        <Footer />
-      </div>
-    </Router>
+    <MotionConfig reducedMotion="user">
+      <Router>
+        <ScrollToTop />
+        <div className="min-h-screen flex flex-col">
+          <Header />
+          <main className="flex-grow">
+            <Suspense fallback={<div className="min-h-screen" />}>
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/team" element={<Team />} />
+                <Route path="/courses" element={<Courses />} />
+                <Route path="/life" element={<Life />} />
+                <Route path="/gallery" element={<Gallery />} />
+                <Route path="/contact" element={<Contact />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            </Suspense>
+          </main>
+          <Footer />
+        </div>
+      </Router>
+    </MotionConfig>
   );
 }
 

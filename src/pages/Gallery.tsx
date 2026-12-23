@@ -1,125 +1,146 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Masonry from 'react-masonry-css';
 import { X, ChevronLeft, ChevronRight, Maximize2, Image as ImageIcon } from 'lucide-react';
 
+// `height` is the thumbnail height at w=700; it reserves space so the grid doesn't jump while loading
 const images = [
   {
     src: 'https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=700&q=80',
+    height: 525,
     fullSrc: 'https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=1600&q=85',
     title: 'Cabin Crew Safety & Evacuation Training',
     category: 'Cabin Crew',
   },
   {
-    src: 'https://images.unsplash.com/photo-1606185540834-d6e7483ee1a4?auto=format&fit=crop&w=700&q=80',
-    fullSrc: 'https://images.unsplash.com/photo-1606185540834-d6e7483ee1a4?auto=format&fit=crop&w=1600&q=85',
+    src: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=700&q=80',
+    height: 467,
+    fullSrc: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=85',
     title: '5-Star Hospitality & In-flight Food Service',
     category: 'Hospitality',
   },
   {
     src: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=700&q=80',
+    height: 1049,
     fullSrc: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1600&q=85',
     title: 'Interactive Classroom Theory & Grooming',
     category: 'Academic',
   },
   {
     src: 'https://images.unsplash.com/photo-1587019158091-1a103c5dd17f?auto=format&fit=crop&w=700&q=80',
+    height: 467,
     fullSrc: 'https://images.unsplash.com/photo-1587019158091-1a103c5dd17f?auto=format&fit=crop&w=1600&q=85',
     title: 'Aircraft Systems & Cockpit Familiarization',
     category: 'Aviation',
   },
   {
     src: 'https://images.unsplash.com/photo-1530521954074-e64f6810b32d?auto=format&fit=crop&w=700&q=80',
+    height: 467,
     fullSrc: 'https://images.unsplash.com/photo-1530521954074-e64f6810b32d?auto=format&fit=crop&w=1600&q=85',
     title: 'Student Life & Campus Community',
     category: 'Campus',
   },
   {
-    src: 'https://images.unsplash.com/photo-1559599076-9c61d8e1b77c?auto=format&fit=crop&w=700&q=80',
-    fullSrc: 'https://images.unsplash.com/photo-1559599076-9c61d8e1b77c?auto=format&fit=crop&w=1600&q=85',
+    src: 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=700&q=80',
+    height: 500,
+    fullSrc: 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1600&q=85',
     title: 'Annual Aviation Conclave & Guest Lectures',
     category: 'Events',
   },
   {
     src: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=700&q=80',
+    height: 467,
     fullSrc: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1600&q=85',
     title: 'Group Case Studies & Airline Presentations',
     category: 'Academic',
   },
   {
     src: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=700&q=80',
+    height: 467,
     fullSrc: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=85',
     title: 'Leadership & Soft Skills Development',
     category: 'Grooming',
   },
   {
     src: 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=700&q=80',
+    height: 467,
     fullSrc: 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1600&q=85',
     title: 'Team Building & Crew Resource Management',
     category: 'Aviation',
   },
   {
     src: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=700&q=80',
+    height: 467,
     fullSrc: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1600&q=85',
     title: 'Aviation English & Accent Neutralization',
     category: 'Academic',
   },
   {
     src: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=700&q=80',
+    height: 467,
     fullSrc: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=85',
     title: 'Student Team Discussions & Interview Prep',
     category: 'Campus',
   },
   {
     src: 'https://images.unsplash.com/photo-1560179707-f14e90ef3623?auto=format&fit=crop&w=700&q=80',
+    height: 465,
     fullSrc: 'https://images.unsplash.com/photo-1560179707-f14e90ef3623?auto=format&fit=crop&w=1600&q=85',
     title: 'Navi Mumbai Training Facility Infrastructure',
     category: 'Facility',
   },
   {
     src: 'https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?auto=format&fit=crop&w=700&q=80',
+    height: 394,
     fullSrc: 'https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?auto=format&fit=crop&w=1600&q=85',
     title: 'Mock Flight Simulation & Cabin Experience',
     category: 'Aviation',
   },
   {
     src: 'https://images.unsplash.com/photo-1513128034602-7814ccaddd4e?auto=format&fit=crop&w=700&q=80',
+    height: 933,
     fullSrc: 'https://images.unsplash.com/photo-1513128034602-7814ccaddd4e?auto=format&fit=crop&w=1600&q=85',
     title: 'Ground Staff Baggage & Ramp Training',
     category: 'Ground Staff',
   },
   {
     src: 'https://images.unsplash.com/photo-1570126618953-d437176e8c79?auto=format&fit=crop&w=700&q=80',
+    height: 822,
     fullSrc: 'https://images.unsplash.com/photo-1570126618953-d437176e8c79?auto=format&fit=crop&w=1600&q=85',
     title: 'First Aid & Passenger Emergency Care',
     category: 'Safety',
   },
   {
     src: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=700&q=80',
+    height: 467,
     fullSrc: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1600&q=85',
     title: 'Airport Terminal Management & Gates',
     category: 'Ground Staff',
   },
   {
     src: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=700&q=80',
+    height: 467,
     fullSrc: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1600&q=85',
     title: 'Luxury Hospitality Protocols & Banqueting',
     category: 'Hospitality',
   },
   {
     src: 'https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=700&q=80',
+    height: 467,
     fullSrc: 'https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=1600&q=85',
     title: 'Cultural Diversity & Global Passenger Relations',
     category: 'Grooming',
   },
   {
     src: 'https://images.unsplash.com/photo-1553028826-f4804a6dba3b?auto=format&fit=crop&w=700&q=80',
+    height: 467,
     fullSrc: 'https://images.unsplash.com/photo-1553028826-f4804a6dba3b?auto=format&fit=crop&w=1600&q=85',
     title: 'Rapid Emergency Evacuation Protocols',
     category: 'Safety',
   },
   {
     src: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=700&q=80',
+    height: 467,
     fullSrc: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&q=85',
     title: 'Aviation Software & GDS Ticketing Systems',
     category: 'Ground Staff',
@@ -232,12 +253,23 @@ const Gallery = () => {
               className="mb-4"
             >
               <div
+                role="button"
+                tabIndex={0}
+                aria-label={`View photo: ${image.title}`}
                 onClick={() => setActiveIdx(index)}
-                className="relative overflow-hidden rounded-xl group shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer border border-gray-100 bg-gray-900"
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setActiveIdx(index);
+                  }
+                }}
+                className="relative overflow-hidden rounded-xl group shadow-sm hover:shadow-xl transition-shadow duration-300 cursor-pointer border border-gray-100 bg-gray-900"
               >
                 <img
                   src={image.src}
                   alt={image.title}
+                  width={700}
+                  height={image.height}
                   loading="lazy"
                   decoding="async"
                   className="w-full h-auto transition-transform duration-500 group-hover:scale-105 opacity-95 group-hover:opacity-100"
@@ -245,7 +277,7 @@ const Gallery = () => {
                 
                 {/* Category badge */}
                 <div className="absolute top-3 left-3 z-10">
-                  <span className="px-2.5 py-1 text-[11px] font-bold rounded-md bg-black/60 text-white backdrop-blur-sm shadow">
+                  <span className="px-2.5 py-1 text-[11px] font-bold rounded-md bg-black/60 text-white shadow">
                     {image.category}
                   </span>
                 </div>
@@ -280,7 +312,7 @@ const Gallery = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md p-4 sm:p-6"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 sm:p-6"
             onClick={closeModal}
           >
             {/* Modal Box */}
@@ -290,6 +322,9 @@ const Gallery = () => {
               exit={{ scale: 0.95, opacity: 0 }}
               transition={{ duration: 0.25, ease: 'easeOut' }}
               className="relative max-w-5xl w-full max-h-[92vh] flex flex-col items-center justify-center"
+              role="dialog"
+              aria-modal="true"
+              aria-label={images[activeIdx].title}
               onClick={(e) => e.stopPropagation()}
             >
               {/* Top Controls Bar */}

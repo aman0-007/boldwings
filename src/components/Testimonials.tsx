@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { Quote } from 'lucide-react';
 
@@ -66,14 +65,15 @@ const Testimonials = () => {
         </motion.div>
 
         <div className="relative overflow-hidden w-full py-4">
-          <div className="pointer-events-none absolute left-0 top-0 w-24 h-full bg-gradient-to-r from-gray-50 to-transparent z-10" />
-          <div className="pointer-events-none absolute right-0 top-0 w-24 h-full bg-gradient-to-l from-gray-50 to-transparent z-10" />
+          <div className="pointer-events-none absolute left-0 top-0 w-8 md:w-24 h-full bg-gradient-to-r from-gray-50 to-transparent z-10" />
+          <div className="pointer-events-none absolute right-0 top-0 w-8 md:w-24 h-full bg-gradient-to-l from-gray-50 to-transparent z-10" />
           
-          <div className="animate-marquee-slow space-x-6 items-center">
+          <div className="animate-marquee-slow items-stretch">
             {duplicatedTestimonials.map((testimonial, index) => (
               <div
                 key={`${testimonial.name}-${index}`}
-                className="flex-none w-[380px] md:w-[420px] bg-white rounded-xl p-6 shadow-md border border-gray-100 relative hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+                aria-hidden={index >= testimonials.length}
+                className="flex-none mr-6 w-[290px] sm:w-[380px] md:w-[420px] bg-white rounded-xl p-6 shadow-md border border-gray-100 relative hover:shadow-xl hover:-translate-y-1 transition duration-300"
               >
                 <Quote className="absolute top-4 right-4 h-8 w-8 text-[#f9df54]/30" />
                 <div className="flex items-center mb-4">

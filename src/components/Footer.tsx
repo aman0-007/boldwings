@@ -1,5 +1,6 @@
-import React from 'react';
-import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Mail, MapPin, Phone } from 'lucide-react';
+import { logoUrl, navItems } from '../site';
 
 const Footer = () => {
   return (
@@ -8,7 +9,7 @@ const Footer = () => {
         <div className="grid md:grid-cols-3 gap-8">
           <div>
             <div className="flex items-center mb-6">
-              <img src="/logo.png" alt="BoldWings Logo" className="h-12" />
+              <img src={logoUrl} alt="BoldWings Logo" className="h-12" />
               <span className="ml-2 text-2xl font-bold">BoldWings</span>
             </div>
             <p className="text-gray-400">
@@ -21,38 +22,36 @@ const Footer = () => {
             <div className="space-y-3">
               <div className="flex items-center">
                 <Mail className="h-5 w-5 mr-2" />
-                <a href="mailto:info@boldwings.com" className="text-gray-400 hover:text-[#f9df54]">
-                  info@boldwings.com
+                <a href="mailto:info@boldwings.in" className="text-gray-400 hover:text-[#f9df54]">
+                  info@boldwings.in
                 </a>
               </div>
               <div className="flex items-center">
                 <Phone className="h-5 w-5 mr-2" />
-                <a href="tel:+1234567890" className="text-gray-400 hover:text-[#f9df54]">
-                  +1 (234) 567-890
+                <a href="tel:+918655620541" className="text-gray-400 hover:text-[#f9df54]">
+                  +91 8655620541
                 </a>
               </div>
               <div className="flex items-center">
-                <MapPin className="h-5 w-5 mr-2" />
+                <MapPin className="h-5 w-5 mr-2 flex-shrink-0" />
                 <span className="text-gray-400">
-                  123 Aviation Street, City, Country
+                  J-203, Tower 5, VRSCCL, Infotech International Park, Vashi, Navi Mumbai
                 </span>
               </div>
             </div>
           </div>
           
           <div>
-            <h3 className="text-xl font-bold mb-4">Follow Us</h3>
-            <div className="flex space-x-4">
-              <a href="#" className="text-gray-400 hover:text-[#f9df54]">
-                <Facebook className="h-6 w-6" />
-              </a>
-              <a href="#" className="text-gray-400 hover:text-[#f9df54]">
-                <Instagram className="h-6 w-6" />
-              </a>
-              <a href="#" className="text-gray-400 hover:text-[#f9df54]">
-                <Linkedin className="h-6 w-6" />
-              </a>
-            </div>
+            <h3 className="text-xl font-bold mb-4">Quick Links</h3>
+            <ul className="grid grid-cols-2 gap-2">
+              {navItems.map((item) => (
+                <li key={item.path}>
+                  <Link to={item.path} className="text-gray-400 hover:text-[#f9df54] transition-colors">
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
         

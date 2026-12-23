@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const slides = [
@@ -8,7 +8,7 @@ const slides = [
     subtitle: "Where Dreams Come True"
   },
   {
-    image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1920&q=80",
+    image: "https://images.unsplash.com/photo-1569154941061-e231b4725ef1?auto=format&fit=crop&w=1920&q=80",
     title: "Give Your Future",
     subtitle: "Bold Wings in Aviation"
   },
@@ -28,12 +28,15 @@ const Hero = () => {
       const img = new Image();
       img.src = slide.image;
     });
+  }, []);
 
-    const timer = setInterval(() => {
+  // Restarts on every slide change, so picking a slide gives it its full 6 seconds
+  useEffect(() => {
+    const timer = setTimeout(() => {
       setCurrentSlide((prev) => (prev + 1) % slides.length);
     }, 6000);
-    return () => clearInterval(timer);
-  }, []);
+    return () => clearTimeout(timer);
+  }, [currentSlide]);
 
   return (
     <div className="relative h-[65vh] sm:h-[70vh] md:h-[76vh] min-h-[480px] max-h-[780px] overflow-hidden bg-gray-900">
@@ -50,10 +53,10 @@ const Hero = () => {
             src={slides[currentSlide].image}
             alt={slides[currentSlide].title}
             className="absolute inset-0 w-full h-full object-cover object-center"
-            loading={currentSlide === 0 ? "eager" : "lazy"}
+            loading="eager"
             decoding="async"
           />
-          <div className="absolute inset-0 bg-black/50 backdrop-brightness-95" />
+          <div className="absolute inset-0 bg-black/50" />
 
           <div className="relative h-full flex items-center justify-center text-center px-4 pt-16">
             <div className="text-white max-w-4xl mx-auto">
