@@ -30,29 +30,10 @@
     @apply font-bold tracking-tight;
     text-wrap: balance;
   }
-
-  .gradient-text {
-    @apply bg-gradient-to-r from-[#f9df54] to-[#f8f260] bg-clip-text text-transparent;
-  }
 }
 
 .container {
   @apply max-w-7xl mx-auto px-4;
-}
-
-.animate-fade-up {
-  animation: fadeUp 0.5s ease-out forwards;
-}
-
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 @keyframes marquee {

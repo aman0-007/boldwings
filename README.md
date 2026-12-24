@@ -1,10 +1,38 @@
+<div align="center">
+
+<img src="public/logo.png" alt="BoldWings logo" width="120" />
+
 # BoldWings
 
-Website for BoldWings, an aviation and hospitality training academy.
+**Where your dreams take flight**
 
-**Live site:** https://aman0-007.github.io/boldwings/
+A fast, responsive website for an aviation and hospitality training academy.
 
-![BoldWings](public/og-image.jpg)
+[![Deploy](https://github.com/aman0-007/boldwings/actions/workflows/deploy.yml/badge.svg)](https://github.com/aman0-007/boldwings/actions/workflows/deploy.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-f9df54.svg)](LICENSE)
+
+[**View the live site**](https://aman0-007.github.io/boldwings/)
+
+</div>
+
+![BoldWings on a laptop and a phone](.github/assets/social-preview.jpg)
+
+## About
+
+BoldWings helps students prepare for careers in cabin crew, ground staff, airport operations and hotel management.
+The site presents its courses, mentors and campus life, and makes it easy to send an enquiry from any device.
+
+## Screenshots
+
+| Home | Courses |
+| --- | --- |
+| ![Home page](.github/assets/home.jpg) | ![Courses page](.github/assets/courses.jpg) |
+| **Life at BoldWings** | **Gallery** |
+| ![Life at BoldWings page](.github/assets/life.jpg) | ![Gallery page](.github/assets/gallery.jpg) |
+
+### On a phone
+
+![Home, course, life and gallery pages on a phone](.github/assets/mobile.jpg)
 
 ## Pages
 
@@ -17,9 +45,11 @@ Website for BoldWings, an aviation and hospitality training academy.
 
 ## Run it locally
 
-Needs Node.js 22.
+Needs Node.js 20.9 or newer.
 
 ```bash
+git clone https://github.com/aman0-007/boldwings.git
+cd boldwings
 npm install
 npm run dev
 ```
@@ -47,12 +77,33 @@ Then open http://localhost:3000.
 The contact details, fees, batch dates and people shown are sample data. Replace them before using the site for
 real enquiries.
 
+## Project structure
+
+```text
+.github/       Publishing workflow and README images
+build/         Creates the course brochure PDFs
+public/        Logo and link preview image
+src/
+  components/  Shared parts such as the header, hero and cards
+  data/        Courses and gallery photos
+  pages/       One file per page
+  seo.ts       Page titles and descriptions
+  site.ts      Contact details and menu
+```
+
 ## Publishing
 
-Every push to `master` is checked, built and published by `.github/workflows/deploy.yml`.
-
-In the repository, **Settings > Pages > Source** should be set to **GitHub Actions**.
+Every push to `master` is checked, built and published to GitHub Pages by
+[`deploy.yml`](.github/workflows/deploy.yml). The build also creates a page file for every route, a sitemap and the
+brochures.
 
 ## Built with
 
-React, TypeScript, Vite, Tailwind CSS and Framer Motion. Photos are from [Unsplash](https://unsplash.com).
+[React](https://react.dev), [TypeScript](https://www.typescriptlang.org), [Vite](https://vite.dev),
+[Tailwind CSS](https://tailwindcss.com) and [Framer Motion](https://motion.dev).
+
+## License
+
+The code is available under the [MIT License](LICENSE). The license does not cover the BoldWings name and logo, or the
+airline and hotel names and logos, which belong to their owners. Photos are from [Unsplash](https://unsplash.com) and
+follow the [Unsplash License](https://unsplash.com/license).

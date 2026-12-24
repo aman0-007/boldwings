@@ -2,6 +2,17 @@
   "name": "boldwings-website",
   "private": true,
   "version": "1.0.0",
+  "description": "Website for BoldWings, an aviation and hospitality training academy",
+  "license": "MIT",
+  "author": "aman0-007",
+  "homepage": "https://aman0-007.github.io/boldwings/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aman0-007/boldwings.git"
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 3000",
@@ -36,6 +47,5 @@
     "typescript": "^5.2.2",
     "typescript-eslint": "^8.70.0",
     "vite": "^5.1.4"
-  },
-  "homepage": "https://aman0-007.github.io/boldwings"
+  }
 }

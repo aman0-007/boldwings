@@ -1,4 +1,4 @@
-export type CourseModule = { title: string; points: string[] };
+type CourseModule = { title: string; points: string[] };
 
 export type Course = {
   /** Used in the page address: /courses/<slug> */

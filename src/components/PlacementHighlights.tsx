@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Award, Briefcase, MapPin, CheckCircle2, Plane } from 'lucide-react';
 
-export type Placement = {
+type Placement = {
   id: string;
   name: string;
   photo: string;
