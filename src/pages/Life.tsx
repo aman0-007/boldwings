@@ -60,7 +60,7 @@ const quotes = [
 ];
 
 const Life = () => (
-  <div className="pt-20">
+  <div>
     <PageBanner
       title="Life at BoldWings"
       subtitle="Learn by doing, make friends for life and grow more confident every week."

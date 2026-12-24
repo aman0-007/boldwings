@@ -30,7 +30,7 @@ const teamMembers = [
 
 const Team = () => {
   return (
-    <div className="pt-20">
+    <div>
       <PageBanner
         title="Meet your mentors"
         subtitle="Learn from trainers who know aviation and hospitality from the inside."

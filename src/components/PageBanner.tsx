@@ -4,7 +4,7 @@ import { photoUrl } from '../data/gallery';
 type Props = { title: string; subtitle: string; imageId: string };
 
 const PageBanner = ({ title, subtitle, imageId }: Props) => (
-  <div className="relative h-72 md:h-96 w-full overflow-hidden flex items-center justify-center bg-gray-900">
+  <div className="relative h-[22rem] md:h-[29rem] pt-20 w-full overflow-hidden flex items-center justify-center bg-gray-900">
     <img
       src={photoUrl(imageId, 1920)}
       alt=""

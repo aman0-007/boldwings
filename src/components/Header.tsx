@@ -8,8 +8,8 @@ const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
-  // The transparent header is only readable on top of the home hero
-  const isSolid = isScrolled || isMenuOpen || location.pathname !== '/';
+  // The transparent header is shown over the dark hero or banner at the top of each page
+  const isSolid = isScrolled || isMenuOpen;
 
   useEffect(() => {
     let lastScrolled = window.scrollY > 20;

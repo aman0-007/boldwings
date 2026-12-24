@@ -32,7 +32,7 @@ const faqs = [
 ];
 
 const Courses = () => (
-  <div className="pt-20">
+  <div>
     <PageBanner
       title="Find the course that fits you"
       subtitle="Six career-focused programmes in aviation and hospitality, from 3 to 12 months."

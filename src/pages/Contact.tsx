@@ -33,7 +33,7 @@ const Contact = () => {
   };
 
   return (
-    <div className="pt-20">
+    <div>
       <PageBanner
         title="Talk to our team"
         subtitle="Questions about courses, fees or eligibility? We are happy to help."

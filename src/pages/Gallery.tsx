@@ -1,9 +1,36 @@
 import { useState, useEffect, useCallback } from 'react';
 import PageBanner from '../components/PageBanner';
 import { motion, AnimatePresence } from 'framer-motion';
-import Masonry from 'react-masonry-css';
-import { galleryCategories, galleryImages, photoUrl, type GalleryCategory } from '../data/gallery';
+import { galleryCategories, galleryImages, photoUrl, type GalleryCategory, type GalleryImage } from '../data/gallery';
 import { X, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
+
+const getColumnCount = () => (window.innerWidth > 1100 ? 4 : window.innerWidth > 700 ? 3 : 2);
+
+const useColumnCount = () => {
+  const [count, setCount] = useState(getColumnCount);
+
+  useEffect(() => {
+    const update = () => setCount(getColumnCount());
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, []);
+
+  return count;
+};
+
+// Puts each photo in the shortest column so far, so all columns end at about the same height
+const balanceColumns = (images: GalleryImage[], count: number) => {
+  const columns = Array.from({ length: count }, () => ({
+    height: 0,
+    items: [] as { image: GalleryImage; index: number }[],
+  }));
+  images.forEach((image, index) => {
+    const shortest = columns.reduce((a, b) => (b.height < a.height ? b : a));
+    shortest.items.push({ image, index });
+    shortest.height += image.height;
+  });
+  return columns.map((column) => column.items);
+};
 
 const Gallery = () => {
   const [activeIdx, setActiveIdx] = useState<number | null>(null);
@@ -11,11 +38,7 @@ const Gallery = () => {
   const images = category === 'All' ? galleryImages : galleryImages.filter((image) => image.category === category);
   const imageCount = images.length;
 
-  const breakpointColumns = {
-    default: 4,
-    1100: 3,
-    700: 2,
-  };
+  const columns = balanceColumns(images, useColumnCount());
 
   const closeModal = useCallback(() => {
     setActiveIdx(null);
@@ -56,7 +79,7 @@ const Gallery = () => {
   }, [activeIdx, closeModal, prevImage, nextImage]);
 
   return (
-    <div className="pt-20">
+    <div>
       <PageBanner
         title="Gallery"
         subtitle="Aircraft, hotels, classrooms and the places a career in travel can take you."
@@ -83,63 +106,64 @@ const Gallery = () => {
           Showing {images.length} photos. Select one to enlarge it.
         </p>
 
-        <Masonry
-          breakpointCols={breakpointColumns}
-          className="flex -ml-4 w-auto"
-          columnClassName="pl-4 bg-clip-padding"
-        >
-          {images.map((image, index) => (
-            <div key={image.id} className="mb-4">
-              <div
-                role="button"
-                tabIndex={0}
-                aria-label={`View photo: ${image.title}`}
-                onClick={() => setActiveIdx(index)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    setActiveIdx(index);
-                  }
-                }}
-                className="relative overflow-hidden rounded-xl group shadow-sm hover:shadow-xl transition-shadow duration-300 cursor-pointer border border-gray-100 bg-gray-900"
-              >
-                <img
-                  src={photoUrl(image.id, 700)}
-                  alt={image.title}
-                  width={700}
-                  height={image.height}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-auto transition-transform duration-500 group-hover:scale-105 opacity-95 group-hover:opacity-100"
-                />
+        {/* The last photo in each column stretches to close any small difference in height */}
+        <div className="flex gap-4">
+          {columns.map((column, columnIndex) => (
+            <div key={columnIndex} className="flex flex-1 min-w-0 flex-col gap-4">
+              {column.map(({ image, index }) => (
+                <div key={image.id} className="flex flex-col last:flex-1">
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`View photo: ${image.title}`}
+                    onClick={() => setActiveIdx(index)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setActiveIdx(index);
+                      }
+                    }}
+                    className="relative flex flex-1 overflow-hidden rounded-xl group shadow-sm hover:shadow-xl transition-shadow duration-300 cursor-pointer border border-gray-100 bg-gray-900"
+                  >
+                    <img
+                      src={photoUrl(image.id, 700)}
+                      alt={image.title}
+                      width={700}
+                      height={image.height}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105 opacity-95 group-hover:opacity-100"
+                    />
                 
-                {/* Category badge */}
-                <div className="absolute top-3 left-3 z-10">
-                  <span className="px-2.5 py-1 text-[11px] font-bold rounded-md bg-black/60 text-white shadow">
-                    {image.category}
-                  </span>
-                </div>
+                    {/* Category badge */}
+                    <div className="absolute top-3 left-3 z-10">
+                      <span className="px-2.5 py-1 text-[11px] font-bold rounded-md bg-black/60 text-white shadow">
+                        {image.category}
+                      </span>
+                    </div>
 
-                {/* Hover overlay with maximize icon */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent opacity-0 group-hover:opacity-100 flex flex-col justify-between p-4 transition-opacity duration-300">
-                  <div className="self-end">
-                    <span className="p-2 bg-[#f9df54] text-gray-900 rounded-full inline-flex items-center justify-center shadow-md">
-                      <Maximize2 className="w-4 h-4" />
-                    </span>
-                  </div>
-                  <div>
-                    <p className="text-white text-sm font-semibold drop-shadow">
-                      {image.title}
-                    </p>
-                    <span className="text-[#f9df54] text-xs font-medium mt-0.5 block">
-                      Click to expand
-                    </span>
+                    {/* Hover overlay with maximize icon */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent opacity-0 group-hover:opacity-100 flex flex-col justify-between p-4 transition-opacity duration-300">
+                      <div className="self-end">
+                        <span className="p-2 bg-[#f9df54] text-gray-900 rounded-full inline-flex items-center justify-center shadow-md">
+                          <Maximize2 className="w-4 h-4" />
+                        </span>
+                      </div>
+                      <div>
+                        <p className="text-white text-sm font-semibold drop-shadow">
+                          {image.title}
+                        </p>
+                        <span className="text-[#f9df54] text-xs font-medium mt-0.5 block">
+                          Click to expand
+                        </span>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
+              ))}
             </div>
           ))}
-        </Masonry>
+        </div>
       </div>
 
       {/* Lightweight Photo Modal Lightbox */}
