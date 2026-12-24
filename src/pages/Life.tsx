@@ -67,15 +67,15 @@ const Life = () => (
       imageId="1529156069898-49953e39b3ac"
     />
 
-    <section className="container mx-auto px-4 py-16 md:py-20">
-      <div className="max-w-3xl mb-12">
-        <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">More than a classroom</h2>
-        <p className="text-lg text-gray-700 leading-relaxed">
+    <section className="container mx-auto px-4 py-12 md:py-20">
+      <div className="max-w-3xl mb-8 md:mb-12">
+        <h2 className="text-2xl md:text-4xl font-bold text-gray-900 mb-4">More than a classroom</h2>
+        <p className="text-base md:text-lg text-gray-700 leading-relaxed">
           Aviation and hospitality are about people. That is why our days mix lessons with practice, teamwork and
           plenty of chances to speak up. Here is what you can look forward to.
         </p>
       </div>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
         {activities.map((item, index) => (
           <motion.article
             key={item.title}
@@ -89,7 +89,7 @@ const Life = () => (
               alt=""
               loading="lazy"
               decoding="async"
-              className="w-full h-56 object-cover rounded-xl mb-4"
+              className="w-full h-44 md:h-56 object-cover rounded-xl mb-4"
             />
             <h3 className="text-xl font-bold text-gray-900 mb-2">{item.title}</h3>
             <p className="text-gray-700 leading-relaxed">{item.text}</p>
@@ -98,10 +98,10 @@ const Life = () => (
       </div>
     </section>
 
-    <section className="bg-gray-50 py-16 md:py-20">
-      <div className="container mx-auto px-4 grid lg:grid-cols-2 gap-12 items-center">
+    <section className="bg-gray-50 py-12 md:py-20">
+      <div className="container mx-auto px-4 grid lg:grid-cols-2 gap-8 md:gap-12 items-center">
         <div>
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">A sample training day</h2>
+          <h2 className="text-2xl md:text-4xl font-bold text-gray-900 mb-2">A sample training day</h2>
           <p className="text-gray-700 mb-8">Timings vary by course and batch.</p>
           <ol className="border-l-2 border-[#f9df54] space-y-7">
             {dayPlan.map((slot) => (
@@ -121,17 +121,17 @@ const Life = () => (
           alt=""
           loading="lazy"
           decoding="async"
-          className="w-full h-72 lg:h-[520px] object-cover rounded-xl"
+          className="w-full h-52 md:h-72 lg:h-[520px] object-cover rounded-xl"
         />
       </div>
     </section>
 
-    <section className="container mx-auto px-4 py-16 md:py-20">
-      <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-10">In their words</h2>
-      <div className="grid md:grid-cols-2 gap-8">
+    <section className="container mx-auto px-4 py-12 md:py-20">
+      <h2 className="text-2xl md:text-4xl font-bold text-gray-900 mb-7 md:mb-10">In their words</h2>
+      <div className="grid md:grid-cols-2 gap-6 md:gap-8">
         {quotes.map((quote) => (
-          <figure key={quote.author} className="p-6 md:p-8 bg-amber-50 rounded-xl flex flex-col justify-between">
-            <blockquote className="text-lg text-gray-800 leading-relaxed mb-6">“{quote.text}”</blockquote>
+          <figure key={quote.author} className="p-5 md:p-8 bg-amber-50 rounded-xl flex flex-col justify-between">
+            <blockquote className="text-base md:text-lg text-gray-800 leading-relaxed mb-6">“{quote.text}”</blockquote>
             <figcaption className="flex items-center">
               <img
                 src={quote.avatar}
@@ -152,10 +152,10 @@ const Life = () => (
       </div>
     </section>
 
-    <section className="bg-gray-900 text-white py-16">
+    <section className="bg-gray-900 text-white py-10 md:py-16">
       <div className="container mx-auto px-4 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <h2 className="text-3xl font-bold mb-2">Come and see for yourself</h2>
+          <h2 className="text-2xl md:text-3xl font-bold mb-2">Come and see for yourself</h2>
           <p className="text-gray-200">Arrange a visit, meet the trainers and look around.</p>
         </div>
         <Link

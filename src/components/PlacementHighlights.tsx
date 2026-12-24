@@ -124,7 +124,7 @@ const PlacementHighlights: React.FC = () => {
     : placementsData.filter((p) => p.category === selectedCategory);
 
   return (
-    <section className="py-20 bg-gray-50/70 border-t border-b border-gray-200/60 overflow-hidden">
+    <section className="py-12 md:py-20 bg-gray-50/70 border-t border-b border-gray-200/60 overflow-hidden">
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <motion.div
@@ -132,13 +132,13 @@ const PlacementHighlights: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center max-w-3xl mx-auto mb-12"
+          className="text-center max-w-3xl mx-auto mb-8 md:mb-12"
         >
           <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-[#f9df54]/25 border border-[#f9df54] text-gray-900 font-semibold text-xs tracking-wide uppercase mb-3">
             <Award className="w-4 h-4 text-amber-600" />
             <span>Student placements</span>
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+          <h2 className="text-2xl md:text-4xl font-bold text-gray-900 mb-4">
             Where our training can take you
           </h2>
           <p className="text-gray-600 text-base md:text-lg leading-relaxed">
@@ -163,7 +163,7 @@ const PlacementHighlights: React.FC = () => {
         </motion.div>
 
         {/* Filter Tabs */}
-        <div className="flex items-center mb-10 overflow-x-auto pb-2">
+        <div className="flex items-center mb-7 md:mb-10 overflow-x-auto pb-2">
           <div className="inline-flex mx-auto p-1.5 bg-gray-200/70 rounded-xl space-x-1">
             {categories.map((cat) => (
               <button
@@ -183,7 +183,7 @@ const PlacementHighlights: React.FC = () => {
 
         {/* Placement Cards Grid */}
         <div
-          className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"
+          className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6"
         >
           <AnimatePresence mode="popLayout" initial={false}>
             {filteredPlacements.map((student) => (
@@ -198,23 +198,23 @@ const PlacementHighlights: React.FC = () => {
                 className="bg-white rounded-xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-shadow duration-300 flex flex-col group"
               >
                 {/* Photo & Company Banner */}
-                <div className="relative h-56 bg-gray-100 overflow-hidden">
+                <div className="relative h-40 md:h-56 bg-gray-100 overflow-hidden">
                   <img
                     src={student.photo}
                     alt={student.name}
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                   />
                   {/* Airline Badge Tag */}
-                  <div className="absolute top-3 left-3">
+                  <div className="absolute top-2 left-2 sm:top-3 sm:left-3">
                     <span className={`inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold shadow-md ${student.badgeColor}`}>
                       {student.airline}
                     </span>
                   </div>
 
                   {/* Batch Pill */}
-                  <div className="absolute top-3 right-3">
+                  <div className="hidden sm:block absolute top-3 right-3">
                     <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-black/65 text-white">
                       {student.batch}
                     </span>
@@ -229,9 +229,9 @@ const PlacementHighlights: React.FC = () => {
                 </div>
 
                 {/* Card Content */}
-                <div className="p-5 flex flex-col flex-grow">
+                <div className="p-3 md:p-5 flex flex-col flex-grow">
                   <div className="flex items-center justify-between mb-1">
-                    <h3 className="font-bold text-gray-900 text-lg group-hover:text-amber-600 transition-colors">
+                    <h3 className="font-bold text-gray-900 text-base md:text-lg group-hover:text-amber-600 transition-colors">
                       {student.name}
                     </h3>
                     <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" />
@@ -247,7 +247,7 @@ const PlacementHighlights: React.FC = () => {
                   </div>
 
                   {student.quote && (
-                    <div className="mt-auto pt-3 border-t border-gray-100">
+                    <div className="hidden sm:block mt-auto pt-3 border-t border-gray-100">
                       <p className="text-gray-700 text-sm leading-relaxed">
                         "{student.quote}"
                       </p>

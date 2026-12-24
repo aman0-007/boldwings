@@ -50,7 +50,7 @@ function App() {
         <PageMeta />
         <div className="min-h-screen flex flex-col">
           <Header />
-          <main className="flex-grow">
+          <main className="flex-grow overflow-x-clip">
             <Suspense fallback={<div className="min-h-screen" />}>
               <Routes>
                 <Route path="/" element={<Home />} />

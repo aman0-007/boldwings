@@ -34,11 +34,11 @@ const Header = () => {
     <header className={`fixed w-full z-50 transition-[background-color,box-shadow] duration-300 ${
       isSolid ? 'bg-white/95 backdrop-blur-sm shadow-lg' : 'bg-transparent'
     }`}>
-      <div className="container mx-auto px-4 py-4">
+      <div className="container mx-auto px-4 py-3 md:py-4">
         <div className="flex items-center justify-between">
           <Link to="/" className="flex items-center space-x-3">
-            <img src={logoUrl} alt="BoldWings Logo" className="h-12 w-auto" />
-            <span className={`text-2xl font-bold ${
+            <img src={logoUrl} alt="BoldWings Logo" className="h-10 md:h-12 w-auto" />
+            <span className={`text-xl md:text-2xl font-bold ${
               isSolid ? 'text-gray-800' : 'text-white'
             } transition-colors duration-300`}>BoldWings</span>
           </Link>

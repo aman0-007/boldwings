@@ -37,19 +37,19 @@ const Courses = () => (
       imageId="1569154941061-e231b4725ef1"
     />
 
-    <section className="container mx-auto px-4 py-16 md:py-20">
+    <section className="container mx-auto px-4 py-12 md:py-20">
       <h2 className="sr-only">All courses</h2>
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
         {courses.map((course) => (
           <CourseCard key={course.slug} course={course} />
         ))}
       </div>
     </section>
 
-    <section className="bg-gray-50 py-16 md:py-20">
+    <section className="bg-gray-50 py-12 md:py-20">
       <div className="container mx-auto px-4">
-        <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-10">How to join</h2>
-        <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <h2 className="text-2xl md:text-4xl font-bold text-gray-900 mb-7 md:mb-10">How to join</h2>
+        <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
           {steps.map((step, index) => (
             <li key={step.title}>
               <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#f9df54] font-bold text-gray-900 mb-4">
@@ -63,9 +63,9 @@ const Courses = () => (
       </div>
     </section>
 
-    <section className="container mx-auto px-4 py-16 md:py-20">
+    <section className="container mx-auto px-4 py-12 md:py-20">
       <div className="max-w-3xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-8">Common questions</h2>
+        <h2 className="text-2xl md:text-4xl font-bold text-gray-900 mb-8">Common questions</h2>
         <div className="divide-y divide-gray-200 border-y border-gray-200">
           {faqs.map((faq) => (
             <details key={faq.q} className="group py-5">

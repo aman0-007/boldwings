@@ -6,8 +6,8 @@ const duplicatedCompanies = [...airlineLogos, ...airlineLogos, ...airlineLogos, 
 
 const CompanyLogos = () => {
   return (
-    <section className="py-20 bg-white overflow-hidden">
-      <div className="container mx-auto px-4 mb-12">
+    <section className="py-12 md:py-20 bg-white overflow-hidden">
+      <div className="container mx-auto px-4 mb-8 md:mb-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -15,7 +15,7 @@ const CompanyLogos = () => {
           transition={{ duration: 0.5 }}
           className="text-center"
         >
-          <h2 className="text-4xl font-bold mb-4">Employers our students aim for</h2>
+          <h2 className="text-2xl md:text-4xl font-bold mb-4">Employers our students aim for</h2>
           <p className="text-gray-600">Airlines in India and around the world</p>
         </motion.div>
       </div>

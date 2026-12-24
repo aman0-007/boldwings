@@ -53,16 +53,16 @@ const Contact = () => {
         imageId="1521737711867-e3b97375f902"
       />
 
-      <div className="container mx-auto px-4 py-16">
-        <div className="grid md:grid-cols-2 gap-12">
+      <div className="container mx-auto px-4 py-10 md:py-16">
+        <div className="grid md:grid-cols-2 gap-8 md:gap-12">
           {/* Form */}
           <motion.div
-            initial={{ x: -20, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.1 }}
-            className="bg-white p-8 rounded-xl shadow-md border border-gray-100"
+            className="bg-white p-5 md:p-8 rounded-xl shadow-md border border-gray-100"
           >
-            <h2 className="text-2xl font-bold mb-2 text-gray-900">Send an enquiry</h2>
+            <h2 className="text-xl md:text-2xl font-bold mb-2 text-gray-900">Send an enquiry</h2>
             <p className="text-gray-600 text-sm mb-6">Fill this in and your email app will open with the message ready to send.</p>
             
             {submitted && (
@@ -148,13 +148,13 @@ const Contact = () => {
           
           {/* Campuses & Contact Details with Photos */}
           <motion.div
-            initial={{ x: 20, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.2 }}
             className="space-y-8"
           >
             <div>
-              <h2 className="text-2xl font-bold mb-6 text-gray-900">Where to find us</h2>
+              <h2 className="text-xl md:text-2xl font-bold mb-6 text-gray-900">Where to find us</h2>
               <div className="grid sm:grid-cols-2 gap-4">
                 {contact.campuses.map((location) => (
                   <div key={location.name} className="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 flex flex-col group hover:shadow-md transition-shadow">
@@ -184,7 +184,7 @@ const Contact = () => {
               </div>
             </div>
             
-            <div className="bg-gray-50 p-6 rounded-xl border border-gray-200/80 space-y-4">
+            <div className="bg-gray-50 p-5 md:p-6 rounded-xl border border-gray-200/80 space-y-4">
               <h2 className="text-xl font-bold text-gray-900 mb-4">Call or email</h2>
               <div className="flex items-center space-x-3">
                 <Phone className="w-5 h-5 text-amber-500 flex-shrink-0" />
@@ -218,14 +218,14 @@ const Contact = () => {
           </motion.div>
         </div>
 
-        <section className="mt-16">
-          <h2 className="text-2xl font-bold mb-6 text-gray-900">Find us on the map</h2>
+        <section className="mt-10 md:mt-16">
+          <h2 className="text-xl md:text-2xl font-bold mb-6 text-gray-900">Find us on the map</h2>
           <iframe
             title="Map showing our location"
             src={`https://www.google.com/maps?q=${encodeURIComponent(contact.mapQuery)}&output=embed`}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            className="w-full h-80 md:h-[420px] rounded-xl border-0 bg-gray-200"
+            className="w-full h-64 md:h-[420px] rounded-xl border-0 bg-gray-200"
           />
           <a
             href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.mapQuery)}`}

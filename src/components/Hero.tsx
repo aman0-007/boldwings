@@ -45,7 +45,7 @@ const Hero = () => {
   }, [currentSlide]);
 
   return (
-    <section className="relative flex min-h-[85vh] min-h-[85svh] lg:min-h-screen lg:min-h-[100svh] overflow-hidden bg-gray-900">
+    <section className="relative flex min-h-[75vh] min-h-[75svh] lg:min-h-screen lg:min-h-[100svh] overflow-hidden bg-gray-900">
       <AnimatePresence initial={false}>
         <motion.img
           key={slide.image}
@@ -60,7 +60,7 @@ const Hero = () => {
       </AnimatePresence>
       <div className="absolute inset-0 bg-gradient-to-t from-gray-900/90 via-gray-900/60 to-gray-900/50 lg:bg-gradient-to-r lg:from-gray-900/90 lg:via-gray-900/60 lg:to-gray-900/20" />
 
-      <div className="container relative z-10 mx-auto px-4 flex items-center pt-28 pb-24">
+      <div className="container relative z-10 mx-auto px-4 flex items-center pt-24 pb-20 md:pt-28 md:pb-24">
         <motion.div
           key={currentSlide}
           initial={{ opacity: 0, y: 20 }}
@@ -71,21 +71,21 @@ const Hero = () => {
           <p className="text-sm md:text-base font-semibold uppercase tracking-wider text-[#f9df54] mb-4">
             {slide.eyebrow}
           </p>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight lg:leading-[1.1] mb-6">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight lg:leading-[1.1] mb-4 md:mb-6">
             {slide.title}
           </h1>
-          <p className="text-lg md:text-xl text-gray-100 leading-relaxed mb-8 max-w-xl">{slide.text}</p>
-          <div className="flex flex-col sm:flex-row gap-4">
+          <p className="text-base md:text-xl text-gray-100 leading-relaxed mb-8 max-w-xl">{slide.text}</p>
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
             <Link
               to="/courses"
-              className="inline-flex items-center justify-center px-7 py-3.5 rounded-lg bg-[#f9df54] text-gray-900 font-semibold hover:bg-yellow-300 transition-colors"
+              className="inline-flex items-center justify-center px-6 py-3 md:px-7 md:py-3.5 rounded-lg bg-[#f9df54] text-gray-900 font-semibold hover:bg-yellow-300 transition-colors"
             >
               Explore courses
               <ArrowRight className="ml-2 h-5 w-5" />
             </Link>
             <Link
               to="/contact"
-              className="inline-flex items-center justify-center px-7 py-3.5 rounded-lg border-2 border-white/70 font-semibold hover:bg-white hover:text-gray-900 transition-colors"
+              className="inline-flex items-center justify-center px-6 py-3 md:px-7 md:py-3.5 rounded-lg border-2 border-white/70 font-semibold hover:bg-white hover:text-gray-900 transition-colors"
             >
               Talk to our team
             </Link>

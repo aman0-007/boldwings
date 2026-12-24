@@ -10,9 +10,9 @@ const CourseCard = ({ course }: { course: Course }) => (
       alt=""
       loading="lazy"
       decoding="async"
-      className="w-full h-52 object-cover"
+      className="w-full h-44 md:h-52 object-cover"
     />
-    <div className="p-6 flex flex-col flex-grow">
+    <div className="p-5 md:p-6 flex flex-col flex-grow">
       <h3 className="text-xl font-bold text-gray-900 mb-2">
         {/* The stretched link makes the whole card clickable */}
         <Link to={`/courses/${course.slug}`} className="after:absolute after:inset-0 after:content-['']">

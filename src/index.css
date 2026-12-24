@@ -7,6 +7,20 @@
     font-family: 'Poppins', sans-serif;
   }
 
+  /* Everything is sized in rem, so this trims the whole page slightly on phones */
+  @media (max-width: 639px) {
+    html {
+      font-size: 93.75%;
+    }
+
+    /* iPhones zoom the page when a field smaller than 16px gets focus */
+    input,
+    select,
+    textarea {
+      font-size: 16px;
+    }
+  }
+
   /* Slide-in animations start slightly off-screen; don't let them create a sideways scroll */
   body {
     overflow-x: clip;
@@ -14,6 +28,7 @@
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-bold tracking-tight;
+    text-wrap: balance;
   }
 
   .gradient-text {

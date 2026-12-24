@@ -51,16 +51,16 @@ const duplicatedTestimonials = [...testimonials, ...testimonials];
 
 const Testimonials = () => {
   return (
-    <section className="py-20 bg-gray-50 overflow-hidden">
+    <section className="py-12 md:py-20 bg-gray-50 overflow-hidden">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-12"
+          className="text-center mb-8 md:mb-12"
         >
-          <h2 className="text-4xl font-bold mb-4">What our students say</h2>
+          <h2 className="text-2xl md:text-4xl font-bold mb-4">What our students say</h2>
           <p className="text-gray-600">Stories from the classroom to the first job</p>
         </motion.div>
 
@@ -73,7 +73,7 @@ const Testimonials = () => {
               <div
                 key={`${testimonial.name}-${index}`}
                 aria-hidden={index >= testimonials.length}
-                className="flex-none mr-6 w-[290px] sm:w-[380px] md:w-[420px] bg-white rounded-xl p-6 shadow-md border border-gray-100 relative hover:shadow-xl hover:-translate-y-1 transition duration-300"
+                className="flex-none mr-6 w-[290px] sm:w-[380px] md:w-[420px] bg-white rounded-xl p-5 md:p-6 shadow-md border border-gray-100 relative hover:shadow-xl hover:-translate-y-1 transition duration-300"
               >
                 <Quote className="absolute top-4 right-4 h-8 w-8 text-[#f9df54]/30" />
                 <div className="flex items-center mb-4">

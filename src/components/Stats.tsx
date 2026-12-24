@@ -10,9 +10,9 @@ const stats = [
 
 const Stats = () => {
   return (
-    <section className="py-20 bg-[#f9df54]/10">
+    <section className="py-12 md:py-20 bg-[#f9df54]/10">
       <div className="container mx-auto px-4">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
           {stats.map((stat, index) => (
             <motion.div
               key={stat.title}
@@ -22,7 +22,7 @@ const Stats = () => {
               transition={{ delay: index * 0.1, duration: 0.4 }}
               className="text-center"
             >
-              <div className="text-4xl md:text-5xl font-bold text-amber-700 mb-2">
+              <div className="text-3xl md:text-5xl font-bold text-amber-700 mb-2">
                 <CountUp end={stat.value} suffix={stat.suffix} duration={2} enableScrollSpy scrollSpyOnce />
               </div>
               <div className="text-gray-700 font-medium text-base">{stat.title}</div>

@@ -4,7 +4,7 @@ import { photoUrl } from '../data/gallery';
 type Props = { title: string; subtitle: string; imageId: string };
 
 const PageBanner = ({ title, subtitle, imageId }: Props) => (
-  <div className="relative h-[22rem] md:h-[29rem] pt-20 w-full overflow-hidden flex items-center justify-center bg-gray-900">
+  <div className="relative h-[17rem] md:h-[29rem] pt-20 w-full overflow-hidden flex items-center justify-center bg-gray-900">
     <img
       src={photoUrl(imageId, 1920)}
       alt=""
@@ -18,8 +18,8 @@ const PageBanner = ({ title, subtitle, imageId }: Props) => (
       transition={{ duration: 0.5 }}
       className="relative z-10 text-center px-4 max-w-3xl"
     >
-      <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">{title}</h1>
-      <p className="text-lg md:text-xl text-gray-100 leading-relaxed [text-wrap:balance]">{subtitle}</p>
+      <h1 className="text-3xl md:text-5xl font-bold text-white mb-3 md:mb-4">{title}</h1>
+      <p className="text-base md:text-xl text-gray-100 leading-relaxed [text-wrap:balance]">{subtitle}</p>
     </motion.div>
   </div>
 );
