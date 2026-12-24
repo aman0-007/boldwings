@@ -38,7 +38,7 @@ const staticPages = (): Plugin => ({
       const url = pageUrl(page);
       const title = escapeHtml(page.title);
       const description = escapeHtml(page.description);
-      const image = escapeHtml(page.image ?? `${siteUrl}og-image.jpg`);
+      const image = escapeHtml(page.image ?? `${siteUrl}link-preview.jpg`);
       const html = withHead(page.title, [
         `<meta name="description" content="${description}" />`,
         `<link rel="canonical" href="${url}" />`,
@@ -50,7 +50,13 @@ const staticPages = (): Plugin => ({
         `<meta property="og:image" content="${image}" />`,
         `<meta property="og:image:width" content="1200" />`,
         `<meta property="og:image:height" content="630" />`,
+        `<meta property="og:image:type" content="image/jpeg" />`,
+        `<meta property="og:image:alt" content="${title}" />`,
+        `<meta property="og:locale" content="en_IN" />`,
         `<meta name="twitter:card" content="summary_large_image" />`,
+        `<meta name="twitter:title" content="${title}" />`,
+        `<meta name="twitter:description" content="${description}" />`,
+        `<meta name="twitter:image" content="${image}" />`,
       ]);
       const folder = path.join(dist, page.path);
       fs.mkdirSync(folder, { recursive: true });
