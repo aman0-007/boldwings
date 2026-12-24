@@ -40,6 +40,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      pages: write
     concurrency:
       group: pages
       cancel-in-progress: false
@@ -63,7 +64,14 @@ jobs:
           git add -A
           if git diff --cached --quiet; then
             echo "Site is unchanged"
-            exit 0
+          else
+            git commit -m "Deploy ${GITHUB_SHA}"
+            git push origin HEAD:gh-pages
           fi
-          git commit -m "Deploy ${GITHUB_SHA}"
-          git push origin HEAD:gh-pages
+
+      # A push made with the workflow token may not start a Pages build by itself.
+      # This fails if Settings > Pages is not set to deploy from a branch.
+      - name: Start the GitHub Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds"
