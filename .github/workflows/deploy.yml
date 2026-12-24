@@ -1,7 +1,7 @@
 name: Deploy to GitHub Pages
 
-# Publishes the built site to the `gh-pages` branch, which is this repository's
-# GitHub Pages source (Settings > Pages > Deploy from a branch > gh-pages / root).
+# Builds master and publishes the result directly; no gh-pages branch is needed.
+# Requires Settings > Pages > Source to be set to "GitHub Actions".
 
 on:
   push:
@@ -27,11 +27,9 @@ jobs:
       - run: npm run lint
       - run: npm run build
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-pages-artifact@v3
         with:
-          name: site
           path: dist
-          retention-days: 7
 
   deploy:
     needs: build
@@ -39,39 +37,15 @@ jobs:
     if: github.event_name != 'pull_request' && (github.ref_name == 'master' || github.ref_name == 'main')
     runs-on: ubuntu-latest
     permissions:
-      contents: write
       pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     concurrency:
       group: pages
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: gh-pages
-
-      - name: Remove the previous site
-        run: git rm -rfq --ignore-unmatch .
-
-      - uses: actions/download-artifact@v4
-        with:
-          name: site
-
       - name: Publish
-        run: |
-          touch .nojekyll
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          if git diff --cached --quiet; then
-            echo "Site is unchanged"
-          else
-            git commit -m "Deploy ${GITHUB_SHA}"
-            git push origin HEAD:gh-pages
-          fi
-
-      # A push made with the workflow token may not start a Pages build by itself.
-      # This fails if Settings > Pages is not set to deploy from a branch.
-      - name: Start the GitHub Pages build
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds"
+        id: deployment
+        uses: actions/deploy-pages@v4
