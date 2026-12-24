@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Clock, Award } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -28,7 +27,7 @@ const courses = [
   {
     title: 'Ground Staff Training',
     subtitle: 'Complete airport operations, check-in terminal management, boarding gates, and ticketing.',
-    image: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1464037866556-6812c9d1c72e?auto=format&fit=crop&w=800&q=80',
     duration: '6 Months',
     eligibility: '10+2 Pass',
   },
@@ -89,7 +88,7 @@ const Courses = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: (index % 3) * 0.1, duration: 0.4 }}
-              className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group border border-gray-100 flex flex-col"
+              className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 group border border-gray-100 flex flex-col"
             >
               <div className="relative overflow-hidden h-52">
                 <img

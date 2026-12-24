@@ -1,9 +1,8 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { airlineLogos } from './AirlineLogos';
 
-// Duplicate the array for seamless infinite scroll
-const duplicatedCompanies = [...airlineLogos, ...airlineLogos];
+// Four copies: each half of the track must be wider than large screens to loop without a gap
+const duplicatedCompanies = [...airlineLogos, ...airlineLogos, ...airlineLogos, ...airlineLogos];
 
 const CompanyLogos = () => {
   return (
@@ -27,11 +26,12 @@ const CompanyLogos = () => {
         <div className="pointer-events-none absolute right-0 top-0 w-24 h-full bg-gradient-to-l from-white to-transparent z-10" />
         
         {/* Hardware-accelerated CSS marquee */}
-        <div className="animate-marquee items-center space-x-12">
+        <div className="animate-marquee items-center">
           {duplicatedCompanies.map((company, index) => (
             <div
               key={`${company.name}-${index}`}
-              className="flex items-center justify-center h-24 w-52 px-4 py-2 bg-gray-50/80 rounded-xl border border-gray-100/80 shadow-sm filter grayscale hover:grayscale-0 hover:bg-white hover:shadow-md transition-all duration-300 transform hover:-translate-y-1"
+              className="flex flex-none mr-12 items-center justify-center h-24 w-52 px-4 py-2 bg-gray-50/80 rounded-xl border border-gray-100/80 shadow-sm filter grayscale hover:grayscale-0 hover:bg-white hover:shadow-md transition duration-300 hover:-translate-y-1"
+              aria-hidden={index >= airlineLogos.length}
               title={company.name}
             >
               {company.component}

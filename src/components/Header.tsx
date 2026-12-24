@@ -1,13 +1,15 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { logoUrl, navItems } from '../site';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
-  const isHomePage = location.pathname === '/';
+  // The transparent header is only readable on top of the home hero
+  const isSolid = isScrolled || isMenuOpen || location.pathname !== '/';
 
   useEffect(() => {
     let lastScrolled = window.scrollY > 20;
@@ -25,32 +27,25 @@ const Header = () => {
   }, []);
 
   return (
-    <header className={`fixed w-full z-50 transition-all duration-300 ${
-      isScrolled || !isHomePage ? 'bg-white/95 backdrop-blur-sm shadow-lg' : 'bg-transparent'
+    <header className={`fixed w-full z-50 transition-[background-color,box-shadow] duration-300 ${
+      isSolid ? 'bg-white/95 backdrop-blur-sm shadow-lg' : 'bg-transparent'
     }`}>
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
           <Link to="/" className="flex items-center space-x-3">
-            <img src="/logo.png" alt="BoldWings Logo" className="h-12 w-auto" />
+            <img src={logoUrl} alt="BoldWings Logo" className="h-12 w-auto" />
             <span className={`text-2xl font-bold ${
-              isScrolled || !isHomePage ? 'text-gray-800' : 'text-white'
+              isSolid ? 'text-gray-800' : 'text-white'
             } transition-colors duration-300`}>BoldWings</span>
           </Link>
           
           <nav className="hidden md:flex items-center space-x-8">
-            {[
-              { name: 'Home', path: '/' },
-              { name: 'Team', path: '/team' },
-              { name: 'Courses', path: '/courses' },
-              { name: 'Life at BoldWings', path: '/life' },
-              { name: 'Gallery', path: '/gallery' },
-              { name: 'Contact', path: '/contact' },
-            ].map((item) => (
+            {navItems.map((item) => (
               <Link
                 key={item.path}
                 to={item.path}
                 className={`relative font-medium text-sm uppercase tracking-wider ${
-                  isScrolled || !isHomePage ? 'text-gray-700 hover:text-[#f9df54]' : 'text-white hover:text-[#f9df54]'
+                  isSolid ? 'text-gray-700 hover:text-[#f9df54]' : 'text-white hover:text-[#f9df54]'
                 } transition-colors duration-300 ${
                   location.pathname === item.path ? 'after:content-[""] after:absolute after:-bottom-2 after:left-0 after:w-full after:h-0.5 after:bg-[#f9df54]' : ''
                 }`}
@@ -61,13 +56,16 @@ const Header = () => {
           </nav>
 
           <button
-            className="md:hidden"
+            type="button"
+            className="md:hidden p-2 -mr-2"
+            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isMenuOpen}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
             {isMenuOpen ? (
-              <X className={`h-6 w-6 ${isScrolled || !isHomePage ? 'text-gray-800' : 'text-white'}`} />
+              <X className={`h-6 w-6 ${isSolid ? 'text-gray-800' : 'text-white'}`} />
             ) : (
-              <Menu className={`h-6 w-6 ${isScrolled || !isHomePage ? 'text-gray-800' : 'text-white'}`} />
+              <Menu className={`h-6 w-6 ${isSolid ? 'text-gray-800' : 'text-white'}`} />
             )}
           </button>
         </div>
@@ -79,17 +77,11 @@ const Header = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-white/95 backdrop-blur-sm border-t"
+            transition={{ duration: 0.25, ease: 'easeOut' }}
+            className="md:hidden overflow-hidden bg-white border-t"
           >
             <div className="container mx-auto px-4 py-4">
-              {[
-                { name: 'Home', path: '/' },
-                { name: 'Team', path: '/team' },
-                { name: 'Courses', path: '/courses' },
-                { name: 'Life at BoldWings', path: '/life' },
-                { name: 'Gallery', path: '/gallery' },
-                { name: 'Contact', path: '/contact' },
-              ].map((item) => (
+              {navItems.map((item) => (
                 <Link
                   key={item.path}
                   to={item.path}

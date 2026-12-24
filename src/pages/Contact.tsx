@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useForm } from 'react-hook-form';
 import { MapPin, Phone, Mail, CheckCircle2 } from 'lucide-react';
@@ -9,6 +9,8 @@ type FormData = {
   mobile: string;
   message: string;
 };
+
+const ENQUIRY_EMAIL = 'info@boldwings.in';
 
 const locations = [
   {
@@ -26,14 +28,22 @@ const locations = [
 ];
 
 const Contact = () => {
-  const { register, handleSubmit, reset, formState: { errors } } = useForm<FormData>();
+  const { register, handleSubmit, formState: { errors } } = useForm<FormData>();
   const [submitted, setSubmitted] = useState(false);
 
   const onSubmit = (data: FormData) => {
-    console.log('Form submission:', data);
+    // Static site with no backend: open the visitor's email app with the enquiry filled in
+    const body = [
+      `Name: ${data.name}`,
+      `Email: ${data.email}`,
+      `Mobile: ${data.mobile}`,
+      '',
+      data.message,
+    ].join('\r\n');
+    window.location.href =
+      `mailto:${ENQUIRY_EMAIL}?subject=${encodeURIComponent(`Website enquiry from ${data.name}`)}` +
+      `&body=${encodeURIComponent(body)}`;
     setSubmitted(true);
-    reset();
-    setTimeout(() => setSubmitted(false), 5000);
   };
 
   return (
@@ -80,16 +90,18 @@ const Contact = () => {
             <p className="text-gray-600 text-sm mb-6">Our academic advisers typically respond within 24 hours.</p>
             
             {submitted && (
-              <div className="mb-6 p-4 bg-emerald-50 border border-emerald-200 rounded-lg flex items-center text-emerald-800 text-sm">
+              <div role="status" className="mb-6 p-4 bg-emerald-50 border border-emerald-200 rounded-lg flex items-center text-emerald-800 text-sm">
                 <CheckCircle2 className="w-5 h-5 text-emerald-600 mr-2 flex-shrink-0" />
-                <span>Thank you! Your message has been received. Our team will contact you shortly.</span>
+                <span>Your email app should now be open with your enquiry filled in. Press send there to reach us. If nothing opened, write to {ENQUIRY_EMAIL} or call +91 8655620541.</span>
               </div>
             )}
 
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+            <form noValidate onSubmit={handleSubmit(onSubmit)} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
                 <input
+                  id="name"
+                  autoComplete="name"
                   {...register('name', { required: true })}
                   placeholder="e.g. Rahul Sharma"
                   className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#f9df54] focus:outline-none"
@@ -98,8 +110,11 @@ const Contact = () => {
               </div>
               
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
                 <input
+                  id="email"
+                  type="email"
+                  autoComplete="email"
                   {...register('email', { required: true, pattern: /^\S+@\S+$/i })}
                   placeholder="e.g. rahul@example.com"
                   className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#f9df54] focus:outline-none"
@@ -108,8 +123,11 @@ const Contact = () => {
               </div>
               
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Mobile Number</label>
+                <label htmlFor="mobile" className="block text-sm font-medium text-gray-700 mb-1">Mobile Number</label>
                 <input
+                  id="mobile"
+                  type="tel"
+                  autoComplete="tel-national"
                   {...register('mobile', { required: true, pattern: /^[0-9]{10}$/ })}
                   placeholder="10-digit mobile number"
                   className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#f9df54] focus:outline-none"
@@ -118,8 +136,9 @@ const Contact = () => {
               </div>
               
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Your Query / Course Interest</label>
+                <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">Your Query / Course Interest</label>
                 <textarea
+                  id="message"
                   {...register('message', { required: true })}
                   rows={4}
                   placeholder="Tell us about your background or the course you are interested in..."
@@ -194,8 +213,8 @@ const Contact = () => {
                 <Mail className="w-5 h-5 text-amber-500 flex-shrink-0" />
                 <div className="text-sm">
                   <span className="text-gray-500 block text-xs">Email Enquiries:</span>
-                  <a href="mailto:info@boldwings.in" className="font-semibold text-gray-800 hover:text-amber-600 transition-colors">
-                    info@boldwings.in
+                  <a href={`mailto:${ENQUIRY_EMAIL}`} className="font-semibold text-gray-800 hover:text-amber-600 transition-colors">
+                    {ENQUIRY_EMAIL}
                   </a>
                 </div>
               </div>
