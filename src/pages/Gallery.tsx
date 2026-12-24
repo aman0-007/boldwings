@@ -1,8 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
 import PageBanner from '../components/PageBanner';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, type PanInfo } from 'framer-motion';
 import { galleryCategories, galleryImages, photoUrl, type GalleryCategory, type GalleryImage } from '../data/gallery';
-import { X, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, Maximize2, Pause, Play } from 'lucide-react';
 
 const getColumnCount = () => (window.innerWidth > 1100 ? 4 : window.innerWidth > 700 ? 3 : 2);
 
@@ -46,19 +46,35 @@ const balanceColumns = (images: GalleryImage[], count: number) => {
   return columns.map((column) => column.items);
 };
 
+// The enlarged photo slides in from the side the visitor is moving towards
+const slide = {
+  enter: (direction: number) => ({ x: direction * 120, opacity: 0 }),
+  center: { x: 0, opacity: 1 },
+  exit: (direction: number) => ({ x: direction * -120, opacity: 0 }),
+};
+
 const Gallery = () => {
   const [activeIdx, setActiveIdx] = useState<number | null>(null);
   const [category, setCategory] = useState<GalleryCategory | 'All'>('All');
   const images = category === 'All' ? galleryImages : galleryImages.filter((image) => image.category === category);
   const imageCount = images.length;
+  const [direction, setDirection] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(false);
 
   const columns = balanceColumns(images, useColumnCount());
 
+  const openImage = (index: number) => {
+    setDirection(0);
+    setActiveIdx(index);
+  };
+
   const closeModal = useCallback(() => {
+    setIsPlaying(false);
     setActiveIdx(null);
   }, []);
 
   const prevImage = useCallback(() => {
+    setDirection(-1);
     setActiveIdx((prev) => {
       if (prev === null) return null;
       return (prev - 1 + imageCount) % imageCount;
@@ -66,11 +82,33 @@ const Gallery = () => {
   }, [imageCount]);
 
   const nextImage = useCallback(() => {
+    setDirection(1);
     setActiveIdx((prev) => {
       if (prev === null) return null;
       return (prev + 1) % imageCount;
     });
   }, [imageCount]);
+
+  // Slideshow
+  useEffect(() => {
+    if (!isPlaying || activeIdx === null) return;
+    const timer = setTimeout(nextImage, 3500);
+    return () => clearTimeout(timer);
+  }, [isPlaying, activeIdx, nextImage]);
+
+  // Fetch the photos on either side so moving between them feels instant
+  const nextId = activeIdx === null ? null : images[(activeIdx + 1) % imageCount].id;
+  const prevId = activeIdx === null ? null : images[(activeIdx - 1 + imageCount) % imageCount].id;
+  useEffect(() => {
+    [nextId, prevId].forEach((id) => {
+      if (id) new Image().src = photoUrl(id, 1600);
+    });
+  }, [nextId, prevId]);
+
+  const handleSwipe = (_: unknown, info: PanInfo) => {
+    if (info.offset.x < -60 || info.velocity.x < -500) nextImage();
+    else if (info.offset.x > 60 || info.velocity.x > 500) prevImage();
+  };
 
   // Keyboard navigation & body scroll lock
   useEffect(() => {
@@ -97,7 +135,11 @@ const Gallery = () => {
       <PageBanner
         title="Gallery"
         subtitle="Aircraft, hotels, classrooms and the places a career in travel can take you."
-        imageId="1436491865332-7a61a109cc05"
+        imageId={[
+          '1436491865332-7a61a109cc05',
+          '1566073771259-6a8506099945',
+          '1512453979798-5ea266f8880c',
+        ]}
       />
 
       <div className="container mx-auto px-4 py-12">
@@ -108,11 +150,19 @@ const Gallery = () => {
               type="button"
               aria-pressed={category === name}
               onClick={() => setCategory(name)}
-              className={`px-4 py-2 rounded-lg font-semibold text-sm md:text-base transition-colors ${
-                category === name ? 'bg-[#f9df54] text-gray-900' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+              className={`relative px-4 py-2 rounded-lg font-semibold text-sm md:text-base transition-colors ${
+                category === name ? 'text-gray-900' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
               }`}
             >
-              {name}
+              {/* One highlight that glides between the buttons */}
+              {category === name && (
+                <motion.span
+                  layoutId="gallery-filter"
+                  className="absolute inset-0 rounded-lg bg-[#f9df54]"
+                  transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                />
+              )}
+              <span className="relative">{name}</span>
             </button>
           ))}
         </div>
@@ -121,20 +171,27 @@ const Gallery = () => {
         </p>
 
         {/* The last photo in each column stretches to close any small difference in height */}
-        <div className="flex gap-4">
+        <div key={category} className="flex gap-4">
           {columns.map((column, columnIndex) => (
             <div key={columnIndex} className="flex flex-1 min-w-0 flex-col gap-4">
               {column.map(({ image, index, height }) => (
-                <div key={image.id} className="flex flex-col last:flex-1">
+                <motion.div
+                  key={image.id}
+                  initial={{ opacity: 0, y: 50, scale: 0.96 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{ delay: columnIndex * 0.08, duration: 0.5, ease: 'easeOut' }}
+                  className="flex flex-col last:flex-1"
+                >
                   <div
                     role="button"
                     tabIndex={0}
                     aria-label={`View photo: ${image.title}`}
-                    onClick={() => setActiveIdx(index)}
+                    onClick={() => openImage(index)}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' || e.key === ' ') {
                         e.preventDefault();
-                        setActiveIdx(index);
+                        openImage(index);
                       }
                     }}
                     className="relative flex flex-1 overflow-hidden rounded-xl group shadow-sm hover:shadow-xl transition-shadow duration-300 cursor-pointer border border-gray-100 bg-gray-200"
@@ -173,7 +230,7 @@ const Gallery = () => {
                       </div>
                     </div>
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
           ))}
@@ -216,6 +273,14 @@ const Gallery = () => {
 
                 <div className="flex items-center space-x-2">
                   <button
+                    type="button"
+                    onClick={() => setIsPlaying((prev) => !prev)}
+                    className="inline-flex items-center px-3 py-2 text-sm font-medium text-gray-200 hover:text-white bg-white/10 hover:bg-white/20 rounded-full transition-colors"
+                  >
+                    {isPlaying ? <Pause className="w-4 h-4 mr-2" /> : <Play className="w-4 h-4 mr-2" />}
+                    {isPlaying ? 'Pause' : 'Slideshow'}
+                  </button>
+                  <button
                     onClick={closeModal}
                     className="p-2 text-gray-300 hover:text-white bg-white/10 hover:bg-white/20 rounded-full transition-colors"
                     aria-label="Close photo preview"
@@ -226,13 +291,25 @@ const Gallery = () => {
               </div>
 
               {/* Main Image Container */}
-              <div className="relative w-full flex items-center justify-center bg-black/40 rounded-xl overflow-hidden border border-white/10 shadow-2xl">
-                <img
-                  src={photoUrl(images[activeIdx].id, 1600)}
-                  alt={images[activeIdx].title}
-                  className="max-h-[70vh] w-auto max-w-full object-contain rounded-lg"
-                  loading="eager"
-                />
+              <div className="relative w-full h-[60vh] md:h-[72vh] bg-black/40 rounded-xl overflow-hidden border border-white/10 shadow-2xl">
+                <AnimatePresence initial={false} custom={direction}>
+                  <motion.img
+                    key={images[activeIdx].id}
+                    src={photoUrl(images[activeIdx].id, 1600)}
+                    alt={images[activeIdx].title}
+                    custom={direction}
+                    variants={slide}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    transition={{ duration: 0.3, ease: 'easeOut' }}
+                    drag="x"
+                    dragConstraints={{ left: 0, right: 0 }}
+                    dragElastic={0.6}
+                    onDragEnd={handleSwipe}
+                    className="absolute inset-0 w-full h-full object-contain cursor-grab active:cursor-grabbing"
+                  />
+                </AnimatePresence>
 
                 {/* Left Navigation Arrow */}
                 <button
@@ -240,7 +317,7 @@ const Gallery = () => {
                     e.stopPropagation();
                     prevImage();
                   }}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/60 text-white hover:bg-[#f9df54] hover:text-gray-900 transition-all shadow-lg hover:scale-105"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/60 text-white hover:bg-[#f9df54] hover:text-gray-900 transition-colors shadow-lg"
                   aria-label="Previous photo"
                 >
                   <ChevronLeft className="w-6 h-6" />
@@ -252,7 +329,7 @@ const Gallery = () => {
                     e.stopPropagation();
                     nextImage();
                   }}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/60 text-white hover:bg-[#f9df54] hover:text-gray-900 transition-all shadow-lg hover:scale-105"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/60 text-white hover:bg-[#f9df54] hover:text-gray-900 transition-colors shadow-lg"
                   aria-label="Next photo"
                 >
                   <ChevronRight className="w-6 h-6" />
@@ -265,7 +342,7 @@ const Gallery = () => {
                   {images[activeIdx].title}
                 </p>
                 <p className="text-xs text-gray-400 mt-1">
-                  Use Left / Right arrow keys to navigate &bull; Esc to close
+                  Swipe or use the arrow keys to move between photos
                 </p>
               </div>
             </motion.div>
