@@ -1,32 +1,38 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
+import { photoUrl } from '../data/gallery';
 
 const slides = [
   {
-    image: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1920&q=80",
-    title: "BoldWings",
-    subtitle: "Where Dreams Come True"
+    image: photoUrl('1542296332-2e4473faf563', 1920),
+    eyebrow: 'Aviation & hospitality training',
+    title: 'Where your dreams take flight',
+    text: 'Learn the skills, confidence and professional polish you need to start a career in the skies.',
   },
   {
-    image: "https://images.unsplash.com/photo-1569154941061-e231b4725ef1?auto=format&fit=crop&w=1920&q=80",
-    title: "Give Your Future",
-    subtitle: "Bold Wings in Aviation"
+    image: photoUrl('1540339832862-474599807836', 1920),
+    eyebrow: 'Cabin crew & ground staff',
+    title: 'Train for life on board',
+    text: 'Practise safety, service and passenger care through hands-on sessions and mock interviews.',
   },
   {
-    image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1920&q=80",
-    title: "Give Your Skills",
-    subtitle: "Bold Wings in Hospitality"
-  }
+    image: photoUrl('1566073771259-6a8506099945', 1920),
+    eyebrow: 'Hotels, resorts & travel',
+    title: 'Build a career in hospitality',
+    text: 'Master guest service, front office skills and the etiquette that great hotels look for.',
+  },
 ];
 
 const Hero = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const slide = slides[currentSlide];
 
   useEffect(() => {
-    // Preload remaining slides for instant lag-free transitions
-    slides.forEach((slide) => {
-      const img = new Image();
-      img.src = slide.image;
+    // Preload the slides so transitions never show a half-loaded photo
+    slides.forEach(({ image }) => {
+      new Image().src = image;
     });
   }, []);
 
@@ -39,62 +45,73 @@ const Hero = () => {
   }, [currentSlide]);
 
   return (
-    <div className="relative h-[65vh] sm:h-[70vh] md:h-[76vh] min-h-[480px] max-h-[780px] overflow-hidden bg-gray-900">
+    <section className="relative flex min-h-[85vh] min-h-[85svh] lg:min-h-screen lg:min-h-[100svh] overflow-hidden bg-gray-900">
       <AnimatePresence initial={false}>
-        <motion.div
-          key={currentSlide}
+        <motion.img
+          key={slide.image}
+          src={slide.image}
+          alt=""
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.8, ease: "easeInOut" }}
-          className="absolute inset-0"
-        >
-          <img
-            src={slides[currentSlide].image}
-            alt={slides[currentSlide].title}
-            className="absolute inset-0 w-full h-full object-cover object-center"
-            loading="eager"
-            decoding="async"
-          />
-          <div className="absolute inset-0 bg-black/50" />
+          transition={{ duration: 1, ease: 'easeInOut' }}
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        />
+      </AnimatePresence>
+      <div className="absolute inset-0 bg-gradient-to-t from-gray-900/90 via-gray-900/60 to-gray-900/50 lg:bg-gradient-to-r lg:from-gray-900/90 lg:via-gray-900/60 lg:to-gray-900/20" />
 
-          <div className="relative h-full flex items-center justify-center text-center px-4 pt-16">
-            <div className="text-white max-w-4xl mx-auto">
-              <motion.h1
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.2, duration: 0.6 }}
-                className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-4 tracking-tight drop-shadow-md"
-              >
-                {slides[currentSlide].title}
-              </motion.h1>
-              <motion.p
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.4, duration: 0.6 }}
-                className="text-xl sm:text-2xl md:text-3xl text-[#f9df54] font-medium drop-shadow-sm"
-              >
-                {slides[currentSlide].subtitle}
-              </motion.p>
-            </div>
+      <div className="container relative z-10 mx-auto px-4 flex items-center pt-28 pb-24">
+        <motion.div
+          key={currentSlide}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: 'easeOut' }}
+          className="max-w-2xl text-white"
+        >
+          <p className="text-sm md:text-base font-semibold uppercase tracking-wider text-[#f9df54] mb-4">
+            {slide.eyebrow}
+          </p>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight lg:leading-[1.1] mb-6">
+            {slide.title}
+          </h1>
+          <p className="text-lg md:text-xl text-gray-100 leading-relaxed mb-8 max-w-xl">{slide.text}</p>
+          <div className="flex flex-col sm:flex-row gap-4">
+            <Link
+              to="/courses"
+              className="inline-flex items-center justify-center px-7 py-3.5 rounded-lg bg-[#f9df54] text-gray-900 font-semibold hover:bg-yellow-300 transition-colors"
+            >
+              Explore courses
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </Link>
+            <Link
+              to="/contact"
+              className="inline-flex items-center justify-center px-7 py-3.5 rounded-lg border-2 border-white/70 font-semibold hover:bg-white hover:text-gray-900 transition-colors"
+            >
+              Talk to our team
+            </Link>
           </div>
         </motion.div>
-      </AnimatePresence>
+      </div>
 
-      {/* Slide indicators */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex space-x-3">
-        {slides.map((_, idx) => (
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex">
+        {slides.map((item, idx) => (
           <button
-            key={idx}
+            key={item.title}
+            type="button"
             onClick={() => setCurrentSlide(idx)}
-            className={`h-2.5 rounded-full transition-all duration-300 ${
-              idx === currentSlide ? 'w-8 bg-[#f9df54]' : 'w-2.5 bg-white/50 hover:bg-white/80'
-            }`}
+            className="p-2"
             aria-label={`Go to slide ${idx + 1}`}
-          />
+            aria-current={idx === currentSlide}
+          >
+            <span
+              className={`block h-2.5 rounded-full transition-all duration-300 ${
+                idx === currentSlide ? 'w-8 bg-[#f9df54]' : 'w-2.5 bg-white/60'
+              }`}
+            />
+          </button>
         ))}
       </div>
-    </div>
+    </section>
   );
 };
 

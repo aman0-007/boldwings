@@ -15,8 +15,8 @@ const CompanyLogos = () => {
           transition={{ duration: 0.5 }}
           className="text-center"
         >
-          <h2 className="text-4xl font-bold mb-4">Our Students Work At</h2>
-          <p className="text-gray-600">Leading airlines trust BoldWings graduates</p>
+          <h2 className="text-4xl font-bold mb-4">Employers our students aim for</h2>
+          <p className="text-gray-600">Airlines in India and around the world</p>
         </motion.div>
       </div>
 

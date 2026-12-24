@@ -1,141 +1,141 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Clock, Award } from 'lucide-react';
+import { ArrowRight, Award, CheckCircle2, ChevronDown, Clock } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import PageBanner from '../components/PageBanner';
+import { courses } from '../data/courses';
+import { photoUrl } from '../data/gallery';
 
-const courses = [
+const steps = [
+  { title: 'Send an enquiry', text: 'Tell us which course interests you and what you have studied so far.' },
+  { title: 'Meet a counsellor', text: 'Talk through your goals, ask questions and find the right fit.' },
+  { title: 'Submit documents', text: 'Share your ID, photographs and academic certificates.' },
+  { title: 'Start training', text: 'Get your timetable, meet your batch and begin.' },
+];
+
+const faqs = [
   {
-    title: 'Aviation Management',
-    subtitle: 'Comprehensive training in airline operations, airport logistics, and air traffic systems.',
-    image: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80',
-    duration: '12 Months',
-    eligibility: '10+2 / Graduate',
+    q: 'Do I need any experience to join?',
+    a: 'No. The courses start from the basics, so you can join straight after 10+2 if you meet the eligibility shown on the course.',
   },
   {
-    title: 'Cabin Crew Training',
-    subtitle: 'Professional flight attendant certification covering inflight safety, grooming, and first aid.',
-    image: 'https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=800&q=80',
-    duration: '6 Months',
-    eligibility: '10+2 Pass',
+    q: 'Which course should I choose?',
+    a: 'If you want to fly, start with Cabin Crew. If you prefer working at the airport, look at Ground Staff or Ramp Operations. If you enjoy looking after guests, Hospitality is a great match. Our counsellors can help you decide.',
   },
   {
-    title: 'Hospitality Management',
-    subtitle: 'Expert training in 5-star hospitality services, customer relations, and luxury guest service.',
-    image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80',
-    duration: '10 Months',
-    eligibility: '10+2 / Graduate',
+    q: 'Will I get help finding a job?',
+    a: 'Yes. We offer placement assistance, including CV preparation and mock interviews. The final hiring decision always rests with the employer.',
   },
   {
-    title: 'Ground Staff Training',
-    subtitle: 'Complete airport operations, check-in terminal management, boarding gates, and ticketing.',
-    image: 'https://images.unsplash.com/photo-1464037866556-6812c9d1c72e?auto=format&fit=crop&w=800&q=80',
-    duration: '6 Months',
-    eligibility: '10+2 Pass',
-  },
-  {
-    title: 'Airport Security & Ramp Operations',
-    subtitle: 'Specialized training in baggage handling, apron safety, and airside ground control protocols.',
-    image: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80',
-    duration: '6 Months',
-    eligibility: '10+2 Pass',
-  },
-  {
-    title: 'Aviation English & Personality Grooming',
-    subtitle: 'Intensive communication mastery, accent neutralisation, interview skills, and airline etiquette.',
-    image: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80',
-    duration: '3 Months',
-    eligibility: 'All Enrolled Students',
+    q: 'Can I visit before I enrol?',
+    a: 'Of course. Contact us to arrange a visit, see the classrooms and meet the trainers.',
   },
 ];
 
-const Courses = () => {
-  return (
-    <div className="pt-20">
-      {/* Hero Banner with Proper Image */}
-      <div className="relative h-72 md:h-96 w-full overflow-hidden flex items-center justify-center">
-        <img
-          src="https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=1920&q=80"
-          alt="Aviation Courses Banner"
-          className="absolute inset-0 w-full h-full object-cover object-center"
-          loading="eager"
-          decoding="async"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-gray-900/85 via-gray-900/75 to-gray-900/60" />
-        <div className="relative z-10 text-center px-4 max-w-3xl">
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-5xl font-bold text-white mb-4"
-          >
-            Professional Aviation Courses
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-lg md:text-xl text-gray-200"
-          >
-            Industry-certified training programs engineered to kickstart your career with premier international airlines.
-          </motion.p>
-        </div>
-      </div>
+const Courses = () => (
+  <div className="pt-20">
+    <PageBanner
+      title="Find the course that fits you"
+      subtitle="Six career-focused programmes in aviation and hospitality, from 3 to 12 months."
+      imageId="1569154941061-e231b4725ef1"
+    />
 
-      <div className="container mx-auto px-4 py-16">
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {courses.map((course, index) => (
-            <motion.div
-              key={course.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: (index % 3) * 0.1, duration: 0.4 }}
-              className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 group border border-gray-100 flex flex-col"
-            >
-              <div className="relative overflow-hidden h-52">
-                <img
-                  src={course.image}
-                  alt={course.title}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-300" />
-                <span className="absolute bottom-3 left-3 bg-[#f9df54] text-gray-900 text-xs font-bold px-3 py-1 rounded-full shadow">
+    <section className="container mx-auto px-4 py-16 md:py-20">
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
+        {courses.map((course, index) => (
+          <motion.article
+            key={course.title}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: (index % 3) * 0.1, duration: 0.4 }}
+            className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 border border-gray-100"
+          >
+            <img
+              src={photoUrl(course.imageId, 800)}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className="w-full h-52 object-cover"
+            />
+            <div className="p-6">
+              <h2 className="text-xl font-bold text-gray-900 mb-2">{course.title}</h2>
+              <p className="text-gray-700 leading-relaxed mb-4">{course.summary}</p>
+
+              <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-gray-700 mb-5">
+                <span className="flex items-center">
+                  <Clock className="w-4 h-4 mr-1.5 text-amber-600" />
                   {course.duration}
                 </span>
+                <span className="flex items-center">
+                  <Award className="w-4 h-4 mr-1.5 text-amber-600" />
+                  {course.eligibility}
+                </span>
               </div>
-              <div className="p-6 flex flex-col flex-grow">
-                <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-amber-600 transition-colors">
-                  {course.title}
-                </h3>
-                <p className="text-gray-600 text-sm mb-4 leading-relaxed flex-grow">
-                  {course.subtitle}
-                </p>
 
-                <div className="pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500 mb-4">
-                  <span className="flex items-center">
-                    <Clock className="w-3.5 h-3.5 mr-1 text-[#f9df54]" />
-                    {course.duration}
-                  </span>
-                  <span className="flex items-center">
-                    <Award className="w-3.5 h-3.5 mr-1 text-[#f9df54]" />
-                    {course.eligibility}
-                  </span>
-                </div>
+              <details className="group border-t border-gray-200 py-4">
+                <summary className="flex items-center justify-between cursor-pointer list-none [&::-webkit-details-marker]:hidden font-semibold text-gray-900">
+                  What you will learn
+                  <ChevronDown className="h-5 w-5 text-gray-500 transition-transform group-open:rotate-180" />
+                </summary>
+                <ul className="mt-4 space-y-2">
+                  {course.topics.map((topic) => (
+                    <li key={topic} className="flex items-start text-gray-700">
+                      <CheckCircle2 className="w-4 h-4 mr-2 mt-1 flex-shrink-0 text-emerald-600" />
+                      {topic}
+                    </li>
+                  ))}
+                </ul>
+                <h3 className="font-semibold text-gray-900 mt-5 mb-1">Where it can lead</h3>
+                <p className="text-gray-700">{course.careers.join(', ')}</p>
+              </details>
 
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center justify-center w-full py-2.5 px-4 bg-gray-50 group-hover:bg-[#f9df54] text-gray-800 font-semibold rounded-lg text-sm transition-colors duration-200"
-                >
-                  Enroll Now
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-              </div>
-            </motion.div>
+              <Link
+                to="/contact"
+                className="inline-flex items-center justify-center w-full py-3 px-4 bg-[#f9df54] hover:bg-yellow-300 text-gray-900 font-semibold rounded-lg transition-colors"
+              >
+                Enquire now
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </div>
+          </motion.article>
+        ))}
+      </div>
+    </section>
+
+    <section className="bg-gray-50 py-16 md:py-20">
+      <div className="container mx-auto px-4">
+        <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-10">How to join</h2>
+        <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {steps.map((step, index) => (
+            <li key={step.title}>
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#f9df54] font-bold text-gray-900 mb-4">
+                {index + 1}
+              </span>
+              <h3 className="text-lg font-bold text-gray-900 mb-2">{step.title}</h3>
+              <p className="text-gray-700 leading-relaxed">{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section className="container mx-auto px-4 py-16 md:py-20">
+      <div className="max-w-3xl mx-auto">
+        <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-8">Common questions</h2>
+        <div className="divide-y divide-gray-200 border-y border-gray-200">
+          {faqs.map((faq) => (
+            <details key={faq.q} className="group py-5">
+              <summary className="flex items-center justify-between gap-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden text-lg font-semibold text-gray-900">
+                {faq.q}
+                <ChevronDown className="h-5 w-5 flex-shrink-0 text-gray-500 transition-transform group-open:rotate-180" />
+              </summary>
+              <p className="mt-3 text-gray-700 leading-relaxed">{faq.a}</p>
+            </details>
           ))}
         </div>
       </div>
-    </div>
-  );
-};
+    </section>
+  </div>
+);
 
 export default Courses;

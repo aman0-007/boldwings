@@ -136,13 +136,13 @@ const PlacementHighlights: React.FC = () => {
         >
           <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-[#f9df54]/25 border border-[#f9df54] text-gray-900 font-semibold text-xs tracking-wide uppercase mb-3">
             <Award className="w-4 h-4 text-amber-600" />
-            <span>Verified Alumni Success</span>
+            <span>Student placements</span>
           </div>
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            Recent Student Placement Highlights
+            Where our training can take you
           </h2>
           <p className="text-gray-600 text-base md:text-lg leading-relaxed">
-            Our comprehensive aviation grooming and direct airline campus drives deliver industry-leading placement records.
+            See the kinds of roles our students train for, from the cabin to the front desk.
           </p>
 
           {/* Placement Metric Badges */}
@@ -234,21 +234,21 @@ const PlacementHighlights: React.FC = () => {
                     <h3 className="font-bold text-gray-900 text-lg group-hover:text-amber-600 transition-colors">
                       {student.name}
                     </h3>
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" aria-label="Verified Placement" />
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" />
                   </div>
 
-                  <p className="text-amber-700 font-semibold text-xs mb-2">
+                  <p className="text-amber-700 font-semibold text-sm mb-2">
                     {student.role}
                   </p>
 
-                  <div className="flex items-center text-xs text-gray-500 mb-3">
+                  <div className="flex items-center text-sm text-gray-600 mb-3">
                     <MapPin className="w-3.5 h-3.5 mr-1 text-gray-400 flex-shrink-0" />
                     <span>{student.location}</span>
                   </div>
 
                   {student.quote && (
                     <div className="mt-auto pt-3 border-t border-gray-100">
-                      <p className="text-gray-600 italic text-xs leading-relaxed">
+                      <p className="text-gray-700 text-sm leading-relaxed">
                         "{student.quote}"
                       </p>
                     </div>

@@ -37,6 +37,7 @@ jobs:
     if: github.event_name != 'pull_request' && (github.ref_name == 'master' || github.ref_name == 'main')
     runs-on: ubuntu-latest
     permissions:
+      actions: read
       pages: write
       id-token: write
     environment:
@@ -46,6 +47,20 @@ jobs:
       group: pages
       cancel-in-progress: false
     steps:
+      # While Settings > Pages > Source is "Deploy from a branch", GitHub also publishes the
+      # raw source on every push, which shows as a blank page. Let that finish first so the
+      # built site always wins. With Source set to "GitHub Actions" there is nothing to wait for.
+      - name: Wait for GitHub's own branch build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for _ in $(seq 30); do
+            running=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs?event=dynamic&head_sha=${GITHUB_SHA}" \
+              --jq '[.workflow_runs[] | select(.status != "completed")] | length')
+            [ "$running" = 0 ] && exit 0
+            sleep 10
+          done
+
       - name: Publish
         id: deployment
         uses: actions/deploy-pages@v4

@@ -21,13 +21,13 @@ const About = () => {
             />
           </div>
           <div className="md:w-1/2">
-            <h2 className="text-4xl font-bold mb-6 text-gray-800">About Us</h2>
-            <p className="text-gray-600 mb-6 leading-relaxed">
-              At BoldWings, we believe in transforming dreams into reality. With our state-of-the-art facilities and industry-experienced instructors, we provide comprehensive training programs in aviation and hospitality sectors.
-            </p>
-            <p className="text-gray-600 leading-relaxed">
-              Our commitment to excellence, coupled with practical training methodologies, ensures that our students are well-prepared for successful careers in their chosen fields. We take pride in our track record of producing industry-ready professionals who make significant contributions to their respective sectors.
-            </p>
+            <h2 className="text-4xl font-bold mb-6 text-gray-800">Training that feels like the real job</h2>
+            <p className="text-lg text-gray-700 mb-6 leading-relaxed">
+                BoldWings trains people for careers in aviation and hospitality. We keep classes practical, so you learn a skill, try it yourself and get feedback the same day.
+              </p>
+            <p className="text-lg text-gray-700 leading-relaxed">
+                Whether you want to fly as cabin crew, work at an airport or welcome guests at a hotel, we help you build the knowledge, confidence and presence that employers look for.
+              </p>
           </div>
         </motion.div>
       </div>

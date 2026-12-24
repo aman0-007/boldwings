@@ -45,7 +45,7 @@ const Header = () => {
                 key={item.path}
                 to={item.path}
                 className={`relative font-medium text-sm uppercase tracking-wider ${
-                  isSolid ? 'text-gray-700 hover:text-[#f9df54]' : 'text-white hover:text-[#f9df54]'
+                  isSolid ? 'text-gray-800 hover:text-amber-600' : 'text-white hover:text-[#f9df54]'
                 } transition-colors duration-300 ${
                   location.pathname === item.path ? 'after:content-[""] after:absolute after:-bottom-2 after:left-0 after:w-full after:h-0.5 after:bg-[#f9df54]' : ''
                 }`}
@@ -85,8 +85,8 @@ const Header = () => {
                 <Link
                   key={item.path}
                   to={item.path}
-                  className={`block py-3 text-gray-700 hover:text-[#f9df54] transition-colors duration-300 ${
-                    location.pathname === item.path ? 'text-[#f9df54]' : ''
+                  className={`block py-3 text-gray-800 hover:text-amber-600 transition-colors duration-300 ${
+                    location.pathname === item.path ? 'font-semibold text-amber-700' : ''
                   }`}
                   onClick={() => setIsMenuOpen(false)}
                 >

@@ -22,9 +22,9 @@ const MissionVision = () => {
               />
             </div>
             <div className="p-6">
-              <h3 className="text-2xl font-bold mb-4 text-gray-800">Our Mission</h3>
-              <p className="text-gray-600 leading-relaxed">
-                To empower individuals with the knowledge, skills, and confidence needed to excel in the aviation and hospitality industries, creating pathways to successful careers and personal growth.
+              <h3 className="text-2xl font-bold mb-4 text-gray-800">Our mission</h3>
+              <p className="text-lg text-gray-700 leading-relaxed">
+                To give every student the skills, knowledge and confidence to start a career they are proud of.
               </p>
             </div>
           </motion.div>
@@ -46,9 +46,9 @@ const MissionVision = () => {
               />
             </div>
             <div className="p-6">
-              <h3 className="text-2xl font-bold mb-4 text-gray-800">Our Vision</h3>
-              <p className="text-gray-600 leading-relaxed">
-                To be the leading institution in aviation and hospitality education, recognized globally for excellence in training, innovation, and student success, while fostering a community of skilled professionals.
+              <h3 className="text-2xl font-bold mb-4 text-gray-800">Our vision</h3>
+              <p className="text-lg text-gray-700 leading-relaxed">
+                To be the academy people think of first for honest, practical training in aviation and hospitality.
               </p>
             </div>
           </motion.div>

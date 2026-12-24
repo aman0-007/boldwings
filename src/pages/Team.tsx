@@ -1,3 +1,4 @@
+import PageBanner from '../components/PageBanner';
 import { motion } from 'framer-motion';
 
 const teamMembers = [
@@ -30,34 +31,11 @@ const teamMembers = [
 const Team = () => {
   return (
     <div className="pt-20">
-      {/* Banner with Proper Image */}
-      <div className="relative h-64 md:h-80 w-full overflow-hidden flex items-center justify-center">
-        <img
-          src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1920&q=80"
-          alt="BoldWings Faculty and Leadership Team"
-          className="absolute inset-0 w-full h-full object-cover object-center"
-          loading="eager"
-          decoding="async"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-gray-900/85 via-gray-900/75 to-gray-900/60" />
-        <div className="relative z-10 text-center px-4 max-w-3xl">
-          <motion.h1
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-5xl font-bold text-white mb-3"
-          >
-            Our Mentors & Leadership
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-lg text-gray-200"
-          >
-            Learn directly from seasoned airline captains, senior cabin managers, and hospitality directors.
-          </motion.p>
-        </div>
-      </div>
+      <PageBanner
+        title="Meet your mentors"
+        subtitle="Learn from trainers who know aviation and hospitality from the inside."
+        imageId="1552664730-d307ca884978"
+      />
 
       <div className="container mx-auto px-4 py-16">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -81,8 +59,8 @@ const Team = () => {
               </div>
               <div className="p-6 flex flex-col flex-grow">
                 <h3 className="text-xl font-bold text-gray-900 mb-1">{member.name}</h3>
-                <p className="text-amber-600 font-semibold text-sm mb-3">{member.designation}</p>
-                <p className="text-gray-600 text-sm leading-relaxed flex-grow">{member.intro}</p>
+                <p className="text-amber-700 font-semibold text-sm mb-3">{member.designation}</p>
+                <p className="text-gray-700 leading-relaxed flex-grow">{member.intro}</p>
               </div>
             </motion.div>
           ))}

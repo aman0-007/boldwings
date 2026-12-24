@@ -60,8 +60,8 @@ const Testimonials = () => {
           transition={{ duration: 0.5 }}
           className="text-center mb-12"
         >
-          <h2 className="text-4xl font-bold mb-4">What Our Students Say</h2>
-          <p className="text-gray-600">Hear from our successful alumni about their journey with BoldWings</p>
+          <h2 className="text-4xl font-bold mb-4">What our students say</h2>
+          <p className="text-gray-600">Stories from the classroom to the first job</p>
         </motion.div>
 
         <div className="relative overflow-hidden w-full py-4">
@@ -88,10 +88,10 @@ const Testimonials = () => {
                   />
                   <div>
                     <h3 className="font-semibold text-lg text-gray-900">{testimonial.name}</h3>
-                    <p className="text-amber-600 font-medium text-sm">{testimonial.role}</p>
+                    <p className="text-amber-700 font-medium text-sm">{testimonial.role}</p>
                   </div>
                 </div>
-                <p className="text-gray-600 italic text-sm leading-relaxed">{testimonial.quote}</p>
+                <p className="text-gray-700 text-base leading-relaxed">{testimonial.quote}</p>
               </div>
             ))}
           </div>

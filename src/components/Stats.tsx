@@ -2,10 +2,10 @@ import CountUp from 'react-countup';
 import { motion } from 'framer-motion';
 
 const stats = [
-  { title: 'Placement Assistance', value: 100 },
-  { title: 'Knowledge Imparted', value: 100 },
-  { title: 'Market Ready', value: 100 },
-  { title: 'Latest Information', value: 100 },
+  { title: 'Career-focused courses', value: 6, suffix: '' },
+  { title: 'Career paths to choose from', value: 3, suffix: '' },
+  { title: 'Training centres', value: 2, suffix: '' },
+  { title: 'Placement assistance', value: 100, suffix: '%' },
 ];
 
 const Stats = () => {
@@ -22,10 +22,10 @@ const Stats = () => {
               transition={{ delay: index * 0.1, duration: 0.4 }}
               className="text-center"
             >
-              <div className="text-4xl md:text-5xl font-bold text-amber-500 mb-2">
-                <CountUp end={stat.value} suffix="%" duration={2} enableScrollSpy scrollSpyOnce />
+              <div className="text-4xl md:text-5xl font-bold text-amber-700 mb-2">
+                <CountUp end={stat.value} suffix={stat.suffix} duration={2} enableScrollSpy scrollSpyOnce />
               </div>
-              <div className="text-gray-700 font-medium text-sm md:text-base">{stat.title}</div>
+              <div className="text-gray-700 font-medium text-base">{stat.title}</div>
             </motion.div>
           ))}
         </div>
