@@ -17,6 +17,11 @@ A fast, responsive website for an aviation and hospitality training academy.
 
 ![BoldWings on a laptop and a phone](.github/assets/social-preview.jpg)
 
+> [!NOTE]
+> **This site uses dummy data.** The contact details, addresses, fees, batch dates, mentors, student placements,
+> testimonials and salary figures are made up for demonstration. They do not describe real people, results or offers,
+> and airline and hotel names do not imply any partnership.
+
 ## About
 
 BoldWings helps students prepare for careers in cabin crew, ground staff, airport operations and hotel management.
@@ -74,8 +79,7 @@ Then open http://localhost:3000.
 | Placement cards | `src/components/PlacementHighlights.tsx` |
 | Page titles and search descriptions | `src/seo.ts` |
 
-The contact details, fees, batch dates and people shown are sample data. Replace them before using the site for
-real enquiries.
+All of these hold dummy data for now. Replace it before using the site for real enquiries.
 
 ## Project structure
 
