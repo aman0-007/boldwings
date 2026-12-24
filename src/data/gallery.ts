@@ -12,7 +12,7 @@ export type GalleryCategory = (typeof galleryCategories)[number];
 export type GalleryImage = {
   /** Unsplash photo id */
   id: string;
-  /** Thumbnail height at w=700; reserves space so the grid doesn't jump while loading */
+  /** Natural height when the photo is 700px wide */
   height: number;
   title: string;
   category: GalleryCategory;

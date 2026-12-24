@@ -18,16 +18,30 @@ const useColumnCount = () => {
   return count;
 };
 
+// Tile heights for a 700px wide tile. Seven steps never line up with 2, 3 or 4 columns,
+// so rows rarely end up with matching sizes.
+const TILE_HEIGHTS = [900, 480, 700, 580, 860, 440, 760];
+// Cropping an aircraft any narrower than a square cuts off its nose or wings
+const AIRCRAFT_TILE_HEIGHTS = [700, 440, 620, 520, 680, 400, 560];
+
+const tileHeight = (image: GalleryImage, index: number) => {
+  // Tall photos stay tall, with every other one trimmed a little
+  if (image.height > 700) return index % 2 ? Math.min(image.height, 820) : image.height;
+  const heights = image.category === 'Aviation' ? AIRCRAFT_TILE_HEIGHTS : TILE_HEIGHTS;
+  return heights[index % heights.length];
+};
+
 // Puts each photo in the shortest column so far, so all columns end at about the same height
 const balanceColumns = (images: GalleryImage[], count: number) => {
   const columns = Array.from({ length: count }, () => ({
     height: 0,
-    items: [] as { image: GalleryImage; index: number }[],
+    items: [] as { image: GalleryImage; index: number; height: number }[],
   }));
   images.forEach((image, index) => {
     const shortest = columns.reduce((a, b) => (b.height < a.height ? b : a));
-    shortest.items.push({ image, index });
-    shortest.height += image.height;
+    const height = tileHeight(image, index);
+    shortest.items.push({ image, index, height });
+    shortest.height += height;
   });
   return columns.map((column) => column.items);
 };
@@ -110,7 +124,7 @@ const Gallery = () => {
         <div className="flex gap-4">
           {columns.map((column, columnIndex) => (
             <div key={columnIndex} className="flex flex-1 min-w-0 flex-col gap-4">
-              {column.map(({ image, index }) => (
+              {column.map(({ image, index, height }) => (
                 <div key={image.id} className="flex flex-col last:flex-1">
                   <div
                     role="button"
@@ -123,13 +137,13 @@ const Gallery = () => {
                         setActiveIdx(index);
                       }
                     }}
-                    className="relative flex flex-1 overflow-hidden rounded-xl group shadow-sm hover:shadow-xl transition-shadow duration-300 cursor-pointer border border-gray-100 bg-gray-900"
+                    className="relative flex flex-1 overflow-hidden rounded-xl group shadow-sm hover:shadow-xl transition-shadow duration-300 cursor-pointer border border-gray-100 bg-gray-200"
                   >
                     <img
-                      src={photoUrl(image.id, 700)}
+                      src={`${photoUrl(image.id, 700)}&h=${height}`}
                       alt={image.title}
                       width={700}
-                      height={image.height}
+                      height={height}
                       loading="lazy"
                       decoding="async"
                       className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105 opacity-95 group-hover:opacity-100"
