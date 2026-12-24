@@ -1,14 +1,17 @@
 import { Suspense, lazy, useEffect } from 'react';
-import { HashRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import PageMeta from './components/PageMeta';
 import Home from './pages/Home';
+import NotFound from './pages/NotFound';
 
 // Everything except the landing page is split out of the initial bundle
 const pageLoaders = {
   team: () => import('./pages/Team'),
   courses: () => import('./pages/Courses'),
+  courseDetail: () => import('./pages/CourseDetail'),
   life: () => import('./pages/Life'),
   gallery: () => import('./pages/Gallery'),
   contact: () => import('./pages/Contact'),
@@ -16,6 +19,7 @@ const pageLoaders = {
 
 const Team = lazy(pageLoaders.team);
 const Courses = lazy(pageLoaders.courses);
+const CourseDetail = lazy(pageLoaders.courseDetail);
 const Life = lazy(pageLoaders.life);
 const Gallery = lazy(pageLoaders.gallery);
 const Contact = lazy(pageLoaders.contact);
@@ -41,8 +45,9 @@ function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <Router>
+      <Router basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
         <ScrollToTop />
+        <PageMeta />
         <div className="min-h-screen flex flex-col">
           <Header />
           <main className="flex-grow">
@@ -51,10 +56,11 @@ function App() {
                 <Route path="/" element={<Home />} />
                 <Route path="/team" element={<Team />} />
                 <Route path="/courses" element={<Courses />} />
+                <Route path="/courses/:slug" element={<CourseDetail />} />
                 <Route path="/life" element={<Life />} />
                 <Route path="/gallery" element={<Gallery />} />
                 <Route path="/contact" element={<Contact />} />
-                <Route path="*" element={<Navigate to="/" replace />} />
+                <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>
           </main>

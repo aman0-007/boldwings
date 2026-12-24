@@ -2,12 +2,16 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { logoUrl, navItems } from '../site';
+import { logoUrl } from '../logo';
+import { normalisePath } from '../seo';
+import { navItems } from '../site';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const location = useLocation();
+  const path = normalisePath(useLocation().pathname);
+  // Course pages highlight "Courses" too
+  const isActive = (itemPath: string) => path === itemPath || path.startsWith(`${itemPath}/`);
   // The transparent header is shown over the dark hero or banner at the top of each page
   const isSolid = isScrolled || isMenuOpen;
 
@@ -47,7 +51,7 @@ const Header = () => {
                 className={`relative font-medium text-sm uppercase tracking-wider ${
                   isSolid ? 'text-gray-800 hover:text-amber-600' : 'text-white hover:text-[#f9df54]'
                 } transition-colors duration-300 ${
-                  location.pathname === item.path ? 'after:content-[""] after:absolute after:-bottom-2 after:left-0 after:w-full after:h-0.5 after:bg-[#f9df54]' : ''
+                  isActive(item.path) ? 'after:content-[""] after:absolute after:-bottom-2 after:left-0 after:w-full after:h-0.5 after:bg-[#f9df54]' : ''
                 }`}
               >
                 {item.name}
@@ -86,7 +90,7 @@ const Header = () => {
                   key={item.path}
                   to={item.path}
                   className={`block py-3 text-gray-800 hover:text-amber-600 transition-colors duration-300 ${
-                    location.pathname === item.path ? 'font-semibold text-amber-700' : ''
+                    isActive(item.path) ? 'font-semibold text-amber-700' : ''
                   }`}
                   onClick={() => setIsMenuOpen(false)}
                 >

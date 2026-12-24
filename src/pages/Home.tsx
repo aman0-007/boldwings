@@ -1,4 +1,5 @@
 import Hero from '../components/Hero';
+import FeaturedCourses from '../components/FeaturedCourses';
 import MissionVision from '../components/MissionVision';
 import Stats from '../components/Stats';
 import About from '../components/About';
@@ -10,6 +11,7 @@ const Home = () => {
   return (
     <>
       <Hero />
+      <FeaturedCourses />
       <MissionVision />
       <Stats />
       <About />

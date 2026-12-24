@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import PageBanner from '../components/PageBanner';
 import { motion } from 'framer-motion';
+import { useSearchParams } from 'react-router-dom';
+import SocialLinks from '../components/SocialLinks';
+import { courses } from '../data/courses';
 import { contact, telHref } from '../site';
 import { photoUrl } from '../data/gallery';
 import { useForm } from 'react-hook-form';
@@ -10,11 +13,20 @@ type FormData = {
   name: string;
   email: string;
   mobile: string;
+  course: string;
   message: string;
 };
 
 const Contact = () => {
-  const { register, handleSubmit, formState: { errors } } = useForm<FormData>();
+  // "Enquire now" links pass the course, e.g. /contact?course=cabin-crew-training
+  const [searchParams] = useSearchParams();
+  const requested = courses.find((course) => course.slug === searchParams.get('course'));
+  const { register, handleSubmit, formState: { errors } } = useForm<FormData>({
+    defaultValues: {
+      course: requested?.title ?? '',
+      message: requested ? `I would like to know more about the ${requested.title} course.` : '',
+    },
+  });
   const [submitted, setSubmitted] = useState(false);
 
   const onSubmit = (data: FormData) => {
@@ -23,11 +35,12 @@ const Contact = () => {
       `Name: ${data.name}`,
       `Email: ${data.email}`,
       `Mobile: ${data.mobile}`,
+      `Course: ${data.course || 'Not sure yet'}`,
       '',
       data.message,
     ].join('\r\n');
     window.location.href =
-      `mailto:${contact.email}?subject=${encodeURIComponent(`Website enquiry from ${data.name}`)}` +
+      `mailto:${contact.email}?subject=${encodeURIComponent(`${data.course || 'General'} enquiry from ${data.name}`)}` +
       `&body=${encodeURIComponent(body)}`;
     setSubmitted(true);
   };
@@ -99,7 +112,21 @@ const Contact = () => {
               </div>
               
               <div>
-                <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">Your Query / Course Interest</label>
+                <label htmlFor="course" className="block text-sm font-medium text-gray-700 mb-1">Course</label>
+                <select
+                  id="course"
+                  {...register('course')}
+                  className="w-full px-4 py-2.5 border border-gray-300 rounded-lg bg-white focus:ring-2 focus:ring-[#f9df54] focus:outline-none"
+                >
+                  <option value="">Not sure yet</option>
+                  {courses.map((course) => (
+                    <option key={course.slug} value={course.title}>{course.title}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">Your message</label>
                 <textarea
                   id="message"
                   {...register('message', { required: true })}
@@ -186,9 +213,30 @@ const Contact = () => {
                   </a>
                 </div>
               </div>
+              <SocialLinks className="pt-2" />
             </div>
           </motion.div>
         </div>
+
+        <section className="mt-16">
+          <h2 className="text-2xl font-bold mb-6 text-gray-900">Find us on the map</h2>
+          <iframe
+            title="Map showing our location"
+            src={`https://www.google.com/maps?q=${encodeURIComponent(contact.mapQuery)}&output=embed`}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="w-full h-80 md:h-[420px] rounded-xl border-0 bg-gray-200"
+          />
+          <a
+            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.mapQuery)}`}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center mt-4 font-semibold text-gray-900 hover:text-amber-700"
+          >
+            <MapPin className="w-5 h-5 mr-2" />
+            Open in Google Maps
+          </a>
+        </section>
       </div>
     </div>
   );

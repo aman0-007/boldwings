@@ -1,5 +1,5 @@
-// Resolved against Vite's base so it also works under a sub-path on GitHub Pages
-export const logoUrl = `${import.meta.env.BASE_URL}logo.png`;
+// Where the site is hosted; used for search and link previews
+export const siteOrigin = 'https://aman0-007.github.io';
 
 export const navItems = [
   { name: 'Home', path: '/' },
@@ -15,6 +15,14 @@ export const navItems = [
 export const contact = {
   email: 'hello@example.com',
   phones: ['+91 00000 00000', '+91 00000 00001'],
+  // Leave url empty to show the icon without linking anywhere
+  social: [
+    { name: 'Instagram', url: '' },
+    { name: 'Facebook', url: '' },
+    { name: 'Twitter', url: '' },
+  ],
+  // Any address or place name that Google Maps understands
+  mapQuery: 'Navi Mumbai, Maharashtra',
   hours: 'Monday to Saturday, 10:00 am to 6:00 pm',
   campuses: [
     {

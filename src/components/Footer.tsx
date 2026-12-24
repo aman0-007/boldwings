@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import { Mail, MapPin, Phone } from 'lucide-react';
-import { contact, logoUrl, navItems, telHref } from '../site';
+import SocialLinks from './SocialLinks';
+import { logoUrl } from '../logo';
+import { contact, navItems, telHref } from '../site';
 
 const Footer = () => {
   return (
@@ -15,6 +17,7 @@ const Footer = () => {
             <p className="text-gray-300">
               Practical training for careers in aviation and hospitality.
             </p>
+            <SocialLinks className="mt-6" />
           </div>
           
           <div>

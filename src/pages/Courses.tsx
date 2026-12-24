@@ -1,9 +1,7 @@
-import { motion } from 'framer-motion';
-import { ArrowRight, Award, CheckCircle2, ChevronDown, Clock } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { ChevronDown } from 'lucide-react';
+import CourseCard from '../components/CourseCard';
 import PageBanner from '../components/PageBanner';
 import { courses } from '../data/courses';
-import { photoUrl } from '../data/gallery';
 
 const steps = [
   { title: 'Send an enquiry', text: 'Tell us which course interests you and what you have studied so far.' },
@@ -40,64 +38,10 @@ const Courses = () => (
     />
 
     <section className="container mx-auto px-4 py-16 md:py-20">
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
-        {courses.map((course, index) => (
-          <motion.article
-            key={course.title}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: (index % 3) * 0.1, duration: 0.4 }}
-            className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 border border-gray-100"
-          >
-            <img
-              src={photoUrl(course.imageId, 800)}
-              alt=""
-              loading="lazy"
-              decoding="async"
-              className="w-full h-52 object-cover"
-            />
-            <div className="p-6">
-              <h2 className="text-xl font-bold text-gray-900 mb-2">{course.title}</h2>
-              <p className="text-gray-700 leading-relaxed mb-4">{course.summary}</p>
-
-              <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-gray-700 mb-5">
-                <span className="flex items-center">
-                  <Clock className="w-4 h-4 mr-1.5 text-amber-600" />
-                  {course.duration}
-                </span>
-                <span className="flex items-center">
-                  <Award className="w-4 h-4 mr-1.5 text-amber-600" />
-                  {course.eligibility}
-                </span>
-              </div>
-
-              <details className="group border-t border-gray-200 py-4">
-                <summary className="flex items-center justify-between cursor-pointer list-none [&::-webkit-details-marker]:hidden font-semibold text-gray-900">
-                  What you will learn
-                  <ChevronDown className="h-5 w-5 text-gray-500 transition-transform group-open:rotate-180" />
-                </summary>
-                <ul className="mt-4 space-y-2">
-                  {course.topics.map((topic) => (
-                    <li key={topic} className="flex items-start text-gray-700">
-                      <CheckCircle2 className="w-4 h-4 mr-2 mt-1 flex-shrink-0 text-emerald-600" />
-                      {topic}
-                    </li>
-                  ))}
-                </ul>
-                <h3 className="font-semibold text-gray-900 mt-5 mb-1">Where it can lead</h3>
-                <p className="text-gray-700">{course.careers.join(', ')}</p>
-              </details>
-
-              <Link
-                to="/contact"
-                className="inline-flex items-center justify-center w-full py-3 px-4 bg-[#f9df54] hover:bg-yellow-300 text-gray-900 font-semibold rounded-lg transition-colors"
-              >
-                Enquire now
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </div>
-          </motion.article>
+      <h2 className="sr-only">All courses</h2>
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {courses.map((course) => (
+          <CourseCard key={course.slug} course={course} />
         ))}
       </div>
     </section>
