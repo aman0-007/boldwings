@@ -43,7 +43,7 @@ const Header = () => {
             } transition-colors duration-300`}>BoldWings</span>
           </Link>
           
-          <nav className="hidden md:flex items-center space-x-8">
+          <nav className="hidden lg:flex items-center space-x-8">
             {navItems.map((item) => (
               <Link
                 key={item.path}
@@ -61,7 +61,7 @@ const Header = () => {
 
           <button
             type="button"
-            className="md:hidden p-2 -mr-2"
+            className="lg:hidden p-2 -mr-2"
             aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={isMenuOpen}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -82,7 +82,7 @@ const Header = () => {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="md:hidden overflow-hidden bg-white border-t"
+            className="lg:hidden overflow-hidden bg-white border-t"
           >
             <div className="container mx-auto px-4 py-4">
               {navItems.map((item) => (
